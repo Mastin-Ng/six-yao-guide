@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>知识库 | 景言易学</title>
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <a href="index.html" class="logo">景言<span>易学</span></a>
+    <nav>
+        <ul>
+            <li><a href="index.html">首页</a></li>
+            <li><a href="wiki.html" class="active">知识库</a></li>
+            <li><a href="cases.html">实战案例</a></li>
+            <li><button id="theme-toggle-btn" class="theme-toggle"><i class="ri-moon-line"></i></button></li>
+        </ul>
+    </nav>
+</header>
+
+<main>
+    <div class="wiki-layout">
+        <!-- 侧边栏 -->
+        <div class="sidebar">
+            <h4>第一卷：筑基篇</h4>
+            <ul>
+                <li><a href="#wuxing" onclick="scrollToId('wuxing')">五行生克</a></li>
+                <li><a href="#bagua" onclick="scrollToId('bagua')">八卦万象</a></li>
+                <li><a href="#ganzhi" onclick="scrollToId('ganzhi')">天干地支 (完整版)</a></li>
+                <li><a href="#shiying" onclick="scrollToId('shiying')">世应与爻位</a></li>
+                <li><a href="#liuqin" onclick="scrollToId('liuqin')">六亲取用</a></li>
+                <li><a href="#liushen" onclick="scrollToId('liushen')">六神神煞</a></li>
+            </ul>
+            <h4>第二卷：神机篇</h4>
+            <ul>
+                <li><a href="#shenxing" onclick="scrollToId('shenxing')">五神角色 (元忌仇闲)</a></li>
+                <li><a href="#changsheng" onclick="scrollToId('changsheng')">长生十二宫</a></li>
+                <li><a href="#dongjing" onclick="scrollToId('dongjing')">动静之机 (化进退/暗动)</a></li>
+                <li><a href="#feifu" onclick="scrollToId('feifu')">飞神与伏神</a></li>
+                <li><a href="#kongwang" onclick="scrollToId('kongwang')">空亡与墓绝</a></li>
+                <li><a href="#chonghe" onclick="scrollToId('chonghe')">冲合与反伏</a></li>
+                <li><a href="#yougui" onclick="scrollToId('yougui')">游魂与归魂</a></li>
+            </ul>
+            <h4>第三卷：实战分类</h4>
+            <ul>
+                <li><a href="#fenlei" onclick="scrollToId('fenlei')">财运/事业/婚姻/健康/考试</a></li>
+            </ul>
+        </div>
+
+        <!-- 内容区 -->
+        <div class="wiki-content">
+            
+            <!-- ================= 第一卷：筑基篇 ================= -->
+            <article id="wuxing" class="wiki-article">
+                <h2>五行生克</h2>
+                <p>五行是宇宙能量的五种状态，也是六爻断卦的底层逻辑。</p>
+                <div class="highlight-box">
+                    <strong>生克口诀：</strong><br>
+                    相生（顺位）：木生火，火生土，土生金，金生水，水生木。<br>
+                    相克（隔位）：木克土，土克水，水克火，火克金，金克木。
+                </div>
+                <p><strong>生克辩证：</strong></p>
+                <ul>
+                    <li><strong>相生：</strong> 滋润、帮助、来源。</li>
+                    <li><strong>相克：</strong> 制约、管理、伤害。</li>
+                    <li><strong>相乘：</strong> 克制太过（如金衰遇火，必见销熔）。</li>
+                    <li><strong>相侮：</strong> 反克（如金能克木，木坚金缺）。</li>
+                </ul>
+            </article>
+
+            <article id="bagua" class="wiki-article">
+                <h2>八卦万象</h2>
+                <p>乾坎艮震为阳四宫，巽离坤兑为阴四宫。</p>
+                <div class="grid-cards auto">
+                    <div class="card"><h4>☰ 乾 (天)</h4><p>金。父、首领、圆、寒、冰、西北。</p></div>
+                    <div class="card"><h4>☷ 坤 (地)</h4><p>土。母、大众、方、柔、顺、西南。</p></div>
+                    <div class="card"><h4>☳ 震 (雷)</h4><p>木。长男、动、怒、惊、正东。</p></div>
+                    <div class="card"><h4>☴ 巽 (风)</h4><p>木。长女、入、利市三倍、东南。</p></div>
+                    <div class="card"><h4>☵ 坎 (水)</h4><p>水。中男、陷、险、智、正北。</p></div>
+                    <div class="card"><h4>☲ 离 (火)</h4><p>火。中女、丽、文明、甲胄、正南。</p></div>
+                    <div class="card"><h4>☶ 艮 (山)</h4><p>土。少男、止、门阙、东北。</p></div>
+                    <div class="card"><h4>☱ 兑 (泽)</h4><p>金。少女、悦、口舌、毁折、正西。</p></div>
+                </div>
+            </article>
+
+            <article id="ganzhi" class="wiki-article">
+                <h2>天干地支 (完整版)</h2>
+                
+                <h3>1. 十天干</h3>
+                <table>
+                    <tr><th>天干</th><th>五行</th><th>方位</th><th>意象</th></tr>
+                    <tr><td>甲/乙</td><td>木</td><td>东方</td><td>甲为栋梁，乙为花草</td></tr>
+                    <tr><td>丙/丁</td><td>火</td><td>南方</td><td>丙为太阳，丁为灯烛</td></tr>
+                    <tr><td>戊/己</td><td>土</td><td>中央</td><td>戊为城墙，己为田园</td></tr>
+                    <tr><td>庚/辛</td><td>金</td><td>西方</td><td>庚为刀剑，辛为首饰</td></tr>
+                    <tr><td>壬/癸</td><td>水</td><td>北方</td><td>壬为江河，癸为雨露</td></tr>
+                </table>
+
+                <h3>2. 十二地支 (生克冲合核心)</h3>
+                <table>
+                    <tr><th>地支</th><th>五行</th><th>生肖</th><th>时辰</th><th>冲/合</th></tr>
+                    <tr><td>子</td><td>水(阳)</td><td>鼠</td><td>23-01</td><td>冲午 / 合丑</td></tr>
+                    <tr><td>丑</td><td>土(阴)</td><td>牛</td><td>01-03</td><td>冲未 / 合子</td></tr>
+                    <tr><td>寅</td><td>木(阳)</td><td>虎</td><td>03-05</td><td>冲申 / 合亥</td></tr>
+                    <tr><td>卯</td><td>木(阴)</td><td>兔</td><td>05-07</td><td>冲酉 / 合戌</td></tr>
+                    <tr><td>辰</td><td>土(阳)</td><td>龙</td><td>07-09</td><td>冲戌 / 合酉</td></tr>
+                    <tr><td>巳</td><td>火(阴)</td><td>蛇</td><td>09-11</td><td>冲亥 / 合申</td></tr>
+                    <tr><td>午</td><td>火(阳)</td><td>马</td><td>11-13</td><td>冲子 / 合未</td></tr>
+                    <tr><td>未</td><td>土(阴)</td><td>羊</td><td>13-15</td><td>冲丑 / 合午</td></tr>
+                    <tr><td>申</td><td>金(阳)</td><td>猴</td><td>15-17</td><td>冲寅 / 合巳</td></tr>
+                    <tr><td>酉</td><td>金(阴)</td><td>鸡</td><td>17-19</td><td>冲卯 / 合辰</td></tr>
+                    <tr><td>戌</td><td>土(阳)</td><td>狗</td><td>19-21</td><td>冲辰 / 合卯</td></tr>
+                    <tr><td>亥</td><td>水(阴)</td><td>猪</td><td>21-23</td><td>冲巳 / 合寅</td></tr>
+                </table>
+
+                <h3>3. 地支关系速查</h3>
+                <div class="grid-cards auto">
+                    <div class="card" style="border-top-color: #d9534f;">
+                        <h4>💥 六冲 (冲突/散伙)</h4>
+                        <p>子午冲、丑未冲、寅申冲<br>卯酉冲、辰戌冲、巳亥冲</p>
+                    </div>
+                    <div class="card" style="border-top-color: #5cb85c;">
+                        <h4>🤝 六合 (和谐/绊住)</h4>
+                        <p>子丑合、寅亥合、卯戌合<br>辰酉合、巳申合、午未合</p>
+                    </div>
+                    <div class="card" style="border-top-color: #5bc0de;">
+                        <h4>🔗 三合 (局势/合伙)</h4>
+                        <p>申子辰(水)、亥卯未(木)<br>寅午戌(火)、巳酉丑(金)</p>
+                    </div>
+                </div>
+
+                <h4>(4) 相刑 (折磨/痛苦)</h4>
+                <ul>
+                    <li><strong>无礼之刑 (子卯)：</strong> 没大没小，色情纠纷，母子不和。</li>
+                    <li><strong>无恩之刑 (寅巳申)：</strong> 恩将仇报，知交反目。</li>
+                    <li><strong>持势之刑 (丑未戌)：</strong> 仗势欺人，同室操戈（都是土）。</li>
+                    <li><strong>自刑 (辰午酉亥)：</strong> 自我纠结，自寻烦恼，自残。</li>
+                </ul>
+
+                <h4>(5) 相害 (暗算/小人)</h4>
+                <p>子未相害，丑午相害，寅巳相害，卯辰相害，申亥相害，酉戌相害。</p>
+            </article>
+
+            <article id="shiying" class="wiki-article">
+                <h2>世应与爻位</h2>
+                <h3>1. 世应</h3>
+                <p><strong>世爻：</strong> 自己、我方、核心。世爻旺衰决定自身能力。<br>
+                <strong>应爻：</strong> 对方、他方、环境。应爻生世吉，应爻克世凶。</p>
+                
+                <h3>2. 爻位取象</h3>
+                <table>
+                    <tr><th>爻位</th><th>人体</th><th>家庭</th><th>社会/地理</th></tr>
+                    <tr><td>上爻</td><td>头、发</td><td>祖宗</td><td>天、屋顶、边境、退休</td></tr>
+                    <tr><td>五爻</td><td>五官、胸</td><td>父亲</td><td>君王、领导、道路、首都</td></tr>
+                    <tr><td>四爻</td><td>胸、背</td><td>母亲</td><td>佐官、大门、厕所</td></tr>
+                    <tr><td>三爻</td><td>腹、腰</td><td>兄弟</td><td>床、卧室、内门</td></tr>
+                    <tr><td>二爻</td><td>腿、膝</td><td>妻子</td><td>宅、厨房、院子</td></tr>
+                    <tr><td>初爻</td><td>足</td><td>子孙</td><td>地基、井、百姓、下属</td></tr>
+                </table>
+            </article>
+
+            <article id="liuqin" class="wiki-article">
+                <h2>六亲取用</h2>
+                <p>生我父母，我生子孙，克我官鬼，我克妻财，同我兄弟。</p>
+                <div class="grid-cards auto">
+                    <div class="card"><h4>父母爻</h4><p>长辈、老师、房产、车辆、合同、雨具、辛苦操劳。</p></div>
+                    <div class="card"><h4>官鬼爻</h4><p>丈夫、工作、职位、疾病、盗贼、灾祸、官方。</p></div>
+                    <div class="card"><h4>妻财爻</h4><p>妻子、女友、钱财、下属、饮食、血液。</p></div>
+                    <div class="card"><h4>子孙爻</h4><p>孩子、宠物、医生、药物、快乐、无忧、警察、和尚。</p></div>
+                    <div class="card"><h4>兄弟爻</h4><p>兄弟、朋友、同事、竞争者、破财之神、阻力、风云。</p></div>
+                </div>
+            </article>
+
+            <article id="liushen" class="wiki-article">
+                <h2>六神神煞</h2>
+                
+                <h3>1. 青龙 (木)</h3>
+                <p>主喜庆、生育、结婚。在人品上主正直、高雅、完美主义。若衰败则主酒色过度、固执。</p>
+                
+                <h3>2. 朱雀 (火)</h3>
+                <p>主口舌、争吵、官司、文书、消息。在人品上主急躁、爱说话、能言善辩。实战中也代表电器、发烧、炎症。</p>
+                
+                <h3>3. 勾陈 (土)</h3>
+                <p>主田土、房产、牢狱、跌打损伤。在人品上主老实、稳重、但也主反应慢、愚笨、心里藏事。<strong>“勾陈主慢”</strong>，测事往往拖延。</p>
+                
+                <h3>4. 螣蛇 (土)</h3>
+                <p>主虚惊、怪异、梦境、神鬼。在人品上主狡猾、多疑、神经质、缺乏安全感。<strong>“龙蛇主纠缠”</strong>，测感情遇到螣蛇，往往是烂桃花、死缠烂打。</p>
+                
+                <h3>5. 白虎 (金)</h3>
+                <p>主血光、丧事、疾病、手术、车祸。在人品上主威猛、脾气暴躁、行动力强。女测男临白虎，对方可能是军警或大男子主义。</p>
+                
+                <h3>6. 玄武 (水)</h3>
+                <p>主盗贼、阴私、欺骗、暧昧、色情。在人品上主聪明但心术不正、贪欲重。测感情主地下情、难以启齿的关系。</p>
+            </article>
+            
+            <!-- ================= 第二卷：神机篇 ================= -->
+            <article id="shenxing" class="wiki-article">
+                <h2>五神角色 (元忌仇闲)</h2>
+                <ul>
+                    <li><strong>元神：</strong> 生用神者。是靠山，根基。元神旺，事久远。</li>
+                    <li><strong>忌神：</strong> 克用神者。是敌人，阻力。忌神动，事难成。</li>
+                    <li><strong>仇神：</strong> 克元神者。是帮凶，它克制你的救星（元神），生助你的敌人（忌神）。</li>
+                    <li><strong>闲神：</strong> 也就是不相干的爻。但若发动，也会产生生克。</li>
+                </ul>
+            </article>
+
+            <article id="changsheng" class="wiki-article">
+                <h2>长生十二宫</h2>
+                <p><strong>绝不是只看生旺墓绝。</strong></p>
+                <ul>
+                    <li><strong>长生：</strong> 新的开始，源源不断。</li>
+                    <li><strong>沐浴：</strong> 败地，桃花，裸体，不正当关系。</li>
+                    <li><strong>冠带：</strong> 成长，穿衣打扮。</li>
+                    <li><strong>临官：</strong> 身体强壮，做官，吃皇粮。</li>
+                    <li><strong>帝旺：</strong> 巅峰，极限，到了顶头要走下坡路。</li>
+                    <li><strong>衰：</strong> 走下坡路，没精神。</li>
+                    <li><strong>病：</strong> 有毛病，缺陷，不正常。</li>
+                    <li><strong>死：</strong> 不动，心死，无气。</li>
+                    <li><strong>墓：</strong> 糊涂，被困，住院，坐牢，收敛。</li>
+                    <li><strong>绝：</strong> 无影无踪，彻底没有。</li>
+                    <li><strong>胎：</strong> 酝酿，计划，刚有想法。</li>
+                    <li><strong>养：</strong> 休养，积蓄力量，观望。</li>
+                </ul>
+            </article>
+
+            <article id="dongjing" class="wiki-article">
+                <h2>动静之机</h2>
+                <h3>化进与化退</h3>
+                <p><strong>化进（吉）：</strong> 寅化卯、巳化午、申化酉、亥化子、丑化辰、辰化未、未化戌、戌化丑。<br>
+                代表事情向前发展，力量增强。</p>
+                <p><strong>化退（凶）：</strong> 卯化寅、午化巳、酉化申、子化亥...（与化进相反）。<br>
+                代表事情倒退，后悔，力量减弱。</p>
+                <h3>暗动</h3>
+                <p>静爻旺相（得月建生扶），被日辰相冲，为暗动。代表私下谋划、有人暗中相助或作梗。</p>
+            </article>
+
+            <article id="feifu" class="wiki-article">
+                <h2>飞神与伏神</h2>
+                <p><strong>飞生伏：</strong> 得长生，吉。有人罩着。<br>
+                <strong>飞克伏：</strong> 伤身，凶。被压制，出不来。<br>
+                <strong>伏生飞：</strong> 泄气。我在付出，能量被吸走。<br>
+                <strong>伏克飞：</strong> 出暴。一旦出来，力量巨大。</p>
+            </article>
+
+            <article id="kongwang" class="wiki-article">
+                <h2>空亡与墓绝</h2>
+                <p><strong>真空：</strong> 休囚旬空，事黄了。<br>
+                <strong>假空：</strong> 旺相旬空，动爻旬空。代表暂时不在、心不实、待时而动。出空（填实/冲空）之日应验。</p>
+                <p><strong>墓库：</strong> 金墓丑，木墓未，水土墓辰，火墓戌。旺为库（存钱），衰为墓（进医院）。</p>
+            </article>
+
+            <article id="chonghe" class="wiki-article">
+                <h2>冲合与反伏</h2>
+                <ul>
+                    <li><strong>六合卦：</strong> 难解难分，测婚主久，测病主死拖，测官司主没完没了。</li>
+                    <li><strong>六冲卦：</strong> 痛快干脆，测婚主散，测病近病愈、久病死，测合作主散伙。</li>
+                    <li><strong>反吟：</strong> 地支相冲（如子变午）。主反复无常，折腾，痛苦。</li>
+                    <li><strong>伏吟：</strong> 地支相同（如子变子）。主呻吟难受、趴着不动、进退两难。</li>
+                </ul>
+            </article>
+
+            <article id="yougui" class="wiki-article">
+                <h2>游魂与归魂</h2>
+                <p><strong>游魂卦：</strong> 变宫变到外面去了。主心绪不宁、魂不守舍、到处乱跑、不想回家。<br>
+                <strong>归魂卦：</strong> 变回来了。主安定、保守、回家、出不去、苏醒。</p>
+            </article>
+
+            <!-- ================= 第三卷：实战分类 ================= -->
+            <article id="fenlei" class="wiki-article">
+                <h2>实战分类断语</h2>
+                <h3>1. 测财运</h3>
+                <p>妻财为用。财旺可得。子孙化进，财源滚滚。官鬼持世化兄弟，吃回扣。兄弟发动，防破财（除非子孙通关）。</p>
+                
+                <h3>2. 测事业</h3>
+                <p>官鬼为用。旺则有成。官在五爻为领导。官化进神，步步高升。最怕子孙发动（剥官制鬼），丢工作。</p>
+                
+                <h3>3. 测婚姻</h3>
+                <p>男测财，女测官。世应相生合吉，相克凶。财官伏藏，有第三者或对方有家室。先冲后合，先分后合。</p>
+                
+                <h3>4. 测健康</h3>
+                <p>官鬼为病，子孙为药/医。近病逢六冲卦即愈。久病逢六冲卦必死（冲散元气）。用神化回头克，大凶。</p>
+                
+                <h3>5. 测考试</h3>
+                <p>父母为成绩，官鬼为名次。父官俱旺，金榜题名。财动克父，要把心思用在学习上，不要贪玩。</p>
+            </article>
+
+        </div>
+    </div>
+</main>
+
+<footer>
+    <p>&copy; 2025 景言易学 | 依据《京房纳甲》体系构建</p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>

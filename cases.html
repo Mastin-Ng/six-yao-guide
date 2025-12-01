@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>实战案例 | 景言易学</title>
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <a href="index.html" class="logo">景言<span>易学</span></a>
+    <nav>
+        <ul>
+            <li><a href="index.html">首页</a></li>
+            <li><a href="wiki.html">知识库</a></li>
+            <li><a href="cases.html" class="active">实战案例</a></li>
+            <li><button id="theme-toggle-btn" class="theme-toggle"><i class="ri-moon-line"></i></button></li>
+        </ul>
+    </nav>
+</header>
+
+<main>
+    <div class="wiki-layout">
+        <!-- 侧边栏：目录将由 JS 自动生成 -->
+        <div class="sidebar">
+            <h4>案例目录</h4>
+            <ul id="case-menu">
+                <!-- JS 填充 -->
+            </ul>
+        </div>
+        
+        <!-- 内容区：文章将由 JS 自动生成 -->
+        <div class="wiki-content" id="cases-container">
+            <!-- JS 填充 -->
+        </div>
+    </div>
+</main>
+
+<footer>
+    <p>&copy; 2025 景言易学 | 依据《京房纳甲》体系构建</p>
+</footer>
+
+<!-- 先引入数据文件 -->
+<script src="cases-data.js"></script>
+<!-- 再引入逻辑文件 -->
+<script src="script.js"></script>
+
+<script>
+    // 页面加载完成后，获取并渲染案例
+    document.addEventListener('DOMContentLoaded', () => {
+        // 直接调用 script.js 里的渲染函数
+        loadCases();
+    });
+</script>
+</body>
+</html>
