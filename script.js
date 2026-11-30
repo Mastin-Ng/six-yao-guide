@@ -39,7 +39,10 @@ function initTheme() {
 function scrollToId(id) {
     const element = document.getElementById(id);
     if (element) {
-        const headerOffset = 80;
+        if (typeof window.closeMobileDrawer === 'function') {
+            window.closeMobileDrawer();
+        }
+        const headerOffset = window.innerWidth <= 768 ? 68 : 80;
         const elementPosition = element.getBoundingClientRect().top;
         const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
 
@@ -142,18 +145,21 @@ function renderGuaPanel(meta, benGua, bianGua) {
 
         boardHtml = `
         <div class="gua-board-wrap">
-            <div class="gua-board has-bian">
-                <div class="gua-board-head">
-                    <div class="gua-head-left">
-                        <span class="gua-col-badge">本卦</span>
-                        <span class="gua-col-title">${cleanBenTitle}</span>
+            <div class="gua-scroll-hint"><i class="ri-arrow-left-right-line"></i> 左右滑动查看完整本变卦</div>
+            <div class="gua-board-scroll">
+                <div class="gua-board has-bian">
+                    <div class="gua-board-head">
+                        <div class="gua-head-left">
+                            <span class="gua-col-badge">本卦</span>
+                            <span class="gua-col-title">${cleanBenTitle}</span>
+                        </div>
+                        <div class="gua-head-right">
+                            <span class="gua-col-badge bian">变卦</span>
+                            <span class="gua-col-title">${cleanBianTitle}</span>
+                        </div>
                     </div>
-                    <div class="gua-head-right">
-                        <span class="gua-col-badge bian">变卦</span>
-                        <span class="gua-col-title">${cleanBianTitle}</span>
-                    </div>
+                    ${rowsHtml}
                 </div>
-                ${rowsHtml}
             </div>
         </div>`;
     } else if (benGua) {
@@ -177,14 +183,16 @@ function renderGuaPanel(meta, benGua, bianGua) {
 
         boardHtml = `
         <div class="gua-board-wrap">
-            <div class="gua-board is-static">
-                <div class="gua-board-head is-static-head">
-                    <div class="gua-head-left">
-                        <span class="gua-col-badge">静卦</span>
-                        <span class="gua-col-title">${cleanBenTitle}</span>
+            <div class="gua-board-scroll">
+                <div class="gua-board is-static">
+                    <div class="gua-board-head is-static-head">
+                        <div class="gua-head-left">
+                            <span class="gua-col-badge">静卦</span>
+                            <span class="gua-col-title">${cleanBenTitle}</span>
+                        </div>
                     </div>
+                    ${rowsHtml}
                 </div>
-                ${rowsHtml}
             </div>
         </div>`;
     }
@@ -297,6 +305,7 @@ function loadCases() {
     });
 
     bindGuaHoverSync(container);
+    if (typeof wrapWideTables === 'function') wrapWideTables(container);
     if (typeof updateScrollSpy === 'function') updateScrollSpy();
 }
 
@@ -409,8 +418,108 @@ function initWikiSearch() {
     });
 }
 
+// 宽表格自动包裹横向滚动容器（移动端防撑破）
+function wrapWideTables(scope = document) {
+    scope.querySelectorAll('.wiki-content table, .case-content table, .wiki-article table').forEach(tbl => {
+        if (tbl.closest('.table-scroll-wrap')) return;
+        const wrap = document.createElement('div');
+        wrap.className = 'table-scroll-wrap';
+        tbl.parentNode.insertBefore(wrap, tbl);
+        wrap.appendChild(tbl);
+    });
+}
+
+// 手机端底部固定导航栏 + 侧边栏目录抽屉
+function initMobileUI() {
+    wrapWideTables(document);
+
+    // 1. 底部 4-Tab 导航栏
+    if (!document.querySelector('.mobile-bottom-nav')) {
+        const path = (window.location.pathname || '').split('/').pop() || 'index.html';
+        const tabs = [
+            { href: 'index.html', icon: 'ri-home-4-line', activeIcon: 'ri-home-4-fill', label: '首页' },
+            { href: 'wiki.html', icon: 'ri-book-open-line', activeIcon: 'ri-book-open-fill', label: '知识库' },
+            { href: 'cases.html', icon: 'ri-file-list-3-line', activeIcon: 'ri-file-list-3-fill', label: '案例' },
+            { href: 'paipan.html', icon: 'ri-compass-3-line', activeIcon: 'ri-compass-3-fill', label: '排盘' }
+        ];
+        const nav = document.createElement('nav');
+        nav.className = 'mobile-bottom-nav';
+        nav.setAttribute('aria-label', '移动端主导航');
+        nav.innerHTML = tabs.map(t => {
+            const isActive = path === t.href || (path === '' && t.href === 'index.html');
+            return `<a href="${t.href}" class="mobile-tab${isActive ? ' active' : ''}"><i class="${isActive ? t.activeIcon : t.icon}"></i><span>${t.label}</span></a>`;
+        }).join('');
+        document.body.appendChild(nav);
+    }
+
+    // 2. 知识库 / 案例侧边栏抽屉化
+    const sidebar = document.querySelector('.sidebar');
+    if (!sidebar) return;
+
+    const backdrop = document.createElement('div');
+    backdrop.className = 'mobile-drawer-backdrop';
+    document.body.appendChild(backdrop);
+
+    if (!sidebar.querySelector('.mobile-drawer-head')) {
+        const drawerTitle = document.getElementById('case-menu') ? '案例目录' : '知识库目录';
+        const head = document.createElement('div');
+        head.className = 'mobile-drawer-head';
+        head.innerHTML = `<span>${drawerTitle}</span><button type="button" class="mobile-drawer-close" aria-label="关闭目录"><i class="ri-close-line"></i></button>`;
+        sidebar.insertBefore(head, sidebar.firstChild);
+    }
+
+    // 顶栏右侧注入「目录」按钮（紧邻主题切换按钮）
+    const navUl = document.querySelector('header nav ul');
+    if (navUl && !document.querySelector('.mobile-toc-btn')) {
+        const li = document.createElement('li');
+        li.className = 'mobile-toc-li';
+        li.innerHTML = `<button type="button" class="mobile-toc-btn" aria-label="打开目录"><i class="ri-menu-2-line"></i><span>目录</span></button>`;
+        navUl.insertBefore(li, navUl.firstChild);
+    }
+
+    // 右下角悬浮快捷「目录」按钮
+    let fab = document.querySelector('.mobile-toc-fab');
+    if (!fab) {
+        fab = document.createElement('button');
+        fab.type = 'button';
+        fab.className = 'mobile-toc-fab';
+        fab.setAttribute('aria-label', '打开目录');
+        fab.innerHTML = `<i class="ri-list-check-2"></i><span>目录</span>`;
+        document.body.appendChild(fab);
+    }
+
+    const openDrawer = () => {
+        sidebar.classList.add('is-open');
+        backdrop.classList.add('is-open');
+        document.body.classList.add('drawer-open');
+    };
+    const closeDrawer = () => {
+        sidebar.classList.remove('is-open');
+        backdrop.classList.remove('is-open');
+        document.body.classList.remove('drawer-open');
+    };
+    window.closeMobileDrawer = closeDrawer;
+
+    document.querySelectorAll('.mobile-toc-btn, .mobile-toc-fab').forEach(btn => {
+        btn.addEventListener('click', openDrawer);
+    });
+    backdrop.addEventListener('click', closeDrawer);
+    sidebar.querySelector('.mobile-drawer-close')?.addEventListener('click', closeDrawer);
+    sidebar.addEventListener('click', (e) => {
+        if (e.target.closest('a')) {
+            closeDrawer();
+        }
+    });
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && sidebar.classList.contains('is-open')) {
+            closeDrawer();
+        }
+    });
+}
+
 document.addEventListener('DOMContentLoaded', () => {
     initTheme();
+    initMobileUI();
     initWikiSearch();
     initScrollSpy();
 });
