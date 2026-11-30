@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>景言易学 | 六爻实战指北</title>
     <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="style.css?v=20261130c">
 </head>
 <body>
 
@@ -16,140 +16,271 @@
             <li><a href="index.html" class="active">首页</a></li>
             <li><a href="wiki.html">知识库</a></li>
             <li><a href="cases.html">实战案例</a></li>
-            <li><button id="theme-toggle-btn" class="theme-toggle"><i class="ri-moon-line"></i></button></li>
+            <li><a href="paipan.html">在线排盘</a></li>
+            <li><button id="theme-toggle-btn" class="theme-toggle" type="button" aria-label="切换深浅主题"><svg class="theme-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z"/></svg><span>夜间</span></button></li>
         </ul>
     </nav>
 </header>
 
 <main>
-    <!-- Hero -->
-    <div class="hero">
-        <h2>决疑 · 解惑 · 指路</h2>
-        <p>“六爻不是迷信，是时空的全息切片。”</p>
-        <div style="margin-top: 30px;">
-            <a href="wiki.html" class="btn-cta">开始学习基础</a>
-            <a href="cases.html" class="btn-cta btn-secondary" style="margin-left:15px;">查看实战案例</a>
-        </div>
-    </div>
+    <!-- 高端新中式 Hero -->
+    <section class="hero-luxe">
+        <svg class="hero-watermark anim-slow-spin" viewBox="0 0 400 400" fill="none" aria-hidden="true">
+            <circle cx="200" cy="200" r="186" stroke="currentColor" stroke-width="1.2" stroke-dasharray="6 6"/>
+            <circle cx="200" cy="200" r="144" stroke="currentColor" stroke-width="1.5"/>
+            <circle cx="200" cy="200" r="92" stroke="currentColor" stroke-width="1" stroke-dasharray="3 5"/>
+            <polygon points="200,26 350,286 50,286" stroke="currentColor" stroke-width="1"/>
+            <polygon points="200,374 350,114 50,114" stroke="currentColor" stroke-width="1"/>
+        </svg>
 
-    <!-- 六神心理侧写 (重点展示) -->
-    <div class="section-gray">
+        <div class="hero-inner">
+            <div class="hero-live-pill">
+                <span class="sc-dot"></span>
+                <span>此时天干地支：</span>
+                <strong id="hero-live-ganzhi">正在感应当前天时...</strong>
+            </div>
+
+            <div class="hero-eyebrow">京房纳甲 · 全息时空推演体系</div>
+            <h1 class="hero-title">决疑 · 解惑 · <span>指路</span></h1>
+            <p class="hero-quote">“六爻不是玄虚宿命，而是时空交汇处的一张全息切片。<br>以五行生克立骨，以六神心法察微，在迷雾中看清进退之机。”</p>
+
+            <div class="hero-cta-group">
+                <a href="paipan.html" class="btn-luxe-primary"><i class="ri-compass-3-line"></i> 立即铜钱起卦排盘</a>
+                <a href="wiki.html" class="btn-luxe-ghost"><i class="ri-book-open-line"></i> 23章零基础百科</a>
+                <a href="cases.html" class="btn-luxe-ghost"><i class="ri-file-list-3-line"></i> 真实反馈复盘</a>
+            </div>
+
+            <div class="hero-metrics">
+                <div class="metric-item">
+                    <span class="metric-val">64 卦</span>
+                    <span class="metric-label">八宫世应全自动纳甲排盘</span>
+                </div>
+                <div class="metric-item">
+                    <span class="metric-val">23 章</span>
+                    <span class="metric-label">筑基到实战全图解知识库</span>
+                </div>
+                <div class="metric-item">
+                    <span class="metric-val">5 大轮盘</span>
+                    <span class="metric-label">地支冲合刑害动态可视拆解</span>
+                </div>
+                <div class="metric-item">
+                    <span class="metric-val">实时校准</span>
+                    <span class="metric-label">十二时辰与干支旬空自动同步</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 天时 · 五行流转与十二时辰 -->
+    <section class="section-white">
+        <div class="section-title">
+            <h2>五行流转 · 十二时辰</h2>
+            <p>观气机流转之象，应当下实时天时</p>
+            <span></span>
+        </div>
+        <div class="container">
+            <div class="cosmos-grid">
+                <div class="cosmos-card">
+                    <div class="cosmos-card-head">
+                        <h3>五行流转 · 流星生克盘</h3>
+                        <p>木火土金水顺行相生，五芒星隔位制衡</p>
+                    </div>
+                    <div data-widget="wuxing-meteor"></div>
+                </div>
+                <div class="cosmos-card">
+                    <div class="cosmos-card-head">
+                        <h3>十二地支 · 实时时辰罗盘</h3>
+                        <p>自动感应当前北京时间，实时点亮对应时辰</p>
+                    </div>
+                    <div data-widget="shichen-clock"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 真实实测复盘精选 -->
+    <section class="section-gray">
+        <div class="section-title">
+            <h2>实战精华 · 真实复盘</h2>
+            <p>绝不纸上谈兵，用真实客户反馈检验每一条断语边界</p>
+            <span></span>
+        </div>
+        <div class="container">
+            <div class="spotlight-card">
+                <div>
+                    <span class="spotlight-tag"><i class="ri-verified-badge-line"></i> 真实反馈复盘 · 案例一</span>
+                    <h3>初断“必分之局”，为何一年后男方却求婚成功？</h3>
+                    <p>乙巳年丁亥月庚子日起卦：表面看官鬼巳火月破旬空、上爻螣蛇财动化子孙，几乎全是分手信号；但严格核验“变爻不跨爻克旁爻”与“太岁临官救破”后，反而直指 2026 丙午年午未合婚的圆满结局。</p>
+                    <a href="cases.html#case1" class="btn-luxe-primary" style="padding:11px 26px; font-size:0.95em;">阅读完整排盘与错因拆解 <i class="ri-arrow-right-line"></i></a>
+                </div>
+                <div class="spotlight-mini-gua">
+                    <div class="spotlight-gua-pair">
+                        <span class="spotlight-gua-name">风地观 (乾宫)</span>
+                        <span class="spotlight-gua-arrow">━━→</span>
+                        <span class="spotlight-gua-name">水地比 (归魂)</span>
+                    </div>
+                    <ul class="spotlight-points">
+                        <li><i class="ri-check-double-line"></i> <strong>生克权限：</strong> 变爻子水回头生卯木，不跨爻克官</li>
+                        <li><i class="ri-check-double-line"></i> <strong>太岁护持：</strong> 2025 乙巳太岁临官，绝非真空真破</li>
+                        <li><i class="ri-check-double-line"></i> <strong>成家大象：</strong> 世应双父母比和 + 比卦归魂定局</li>
+                        <li><i class="ri-check-double-line"></i> <strong>应期验证：</strong> 2026 丙午流年午未六合求婚成功</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 六神心理侧写 -->
+    <section class="section-white">
         <div class="section-title">
             <h2>六神 · 心理侧写</h2>
-            <p>不仅仅是吉凶神煞，更是人性的X光机</p>
+            <p>不仅仅是吉凶神煞，更是洞察人性潜意识的 X 光机</p>
             <span></span>
         </div>
         <div class="container">
-            <!-- 强制3列布局 -->
             <div class="grid-cards cols-3">
-                <div class="card">
+                <div class="spirit-card" style="--sp-color: #16a34a;">
                     <h3><i class="ri-dragon-line"></i> 青龙 (木)</h3>
-                    <div><span class="tag">吉庆</span> <span class="tag">完美主义</span></div>
-                    <p><strong>实战：</strong> 在感情中代表正缘，心软仁慈，但也可能代表清高、爱面子，容不得瑕疵。</p>
+                    <div class="spirit-tags"><span class="tag">吉庆</span> <span class="tag">体面</span> <span class="tag">完美主义</span></div>
+                    <p><strong>实战：</strong> 感情中主正缘、仁慈温和，但也可能代表清高、极爱面子，容不得半点瑕疵。</p>
+                    <span class="spirit-bg-char">龙</span>
                 </div>
-                <div class="card">
+                <div class="spirit-card" style="--sp-color: #9333ea;">
                     <h3><i class="ri-links-line"></i> 螣蛇 (土)</h3>
-                    <div><span class="tag">纠缠</span> <span class="tag">神经质</span></div>
-                    <p><strong>实战：</strong> 缺乏安全感，控制欲强。断感情必用：<strong>“龙蛇主纠缠”</strong>，死缠烂打之象。</p>
+                    <div class="spirit-tags"><span class="tag">纠缠</span> <span class="tag">多疑</span> <span class="tag">神经质</span></div>
+                    <p><strong>实战：</strong> 缺乏安全感与患得患失。断感情常用<strong>“龙蛇主纠缠”</strong>，心里绕弯、粘人不放。</p>
+                    <span class="spirit-bg-char">蛇</span>
                 </div>
-                <div class="card">
+                <div class="spirit-card" style="--sp-color: #b45309;">
                     <h3><i class="ri-home-4-line"></i> 勾陈 (土)</h3>
-                    <div><span class="tag">田土</span> <span class="tag">固执</span></div>
-                    <p><strong>实战：</strong> 老实人，反应慢，放不下旧情。也代表事情拖延，短时间难结案，性格木讷。</p>
+                    <div class="spirit-tags"><span class="tag">田土</span> <span class="tag">固执</span> <span class="tag">慢节奏</span></div>
+                    <p><strong>实战：</strong> 为人老实稳重、念旧情，但也主反应慢、死板拖延，<strong>“勾陈主慢”</strong>短时间难结案。</p>
+                    <span class="spirit-bg-char">勾</span>
                 </div>
-                <div class="card">
+                <div class="spirit-card" style="--sp-color: #dc2626;">
                     <h3><i class="ri-fire-line"></i> 朱雀 (火)</h3>
-                    <div><span class="tag">口舌</span> <span class="tag">表达欲</span></div>
-                    <p><strong>实战：</strong> 能言善辩，急躁。在职业断语中常代表老师、销售。感情中可能是话痨或争吵。</p>
+                    <div class="spirit-tags"><span class="tag">口舌</span> <span class="tag">文书</span> <span class="tag">表达欲</span></div>
+                    <p><strong>实战：</strong> 能言善辩、脾气急躁。职业上多见教师、销售、自媒体；感情中易起争执或爱倾诉。</p>
+                    <span class="spirit-bg-char">雀</span>
                 </div>
-                <div class="card">
+                <div class="spirit-card" style="--sp-color: #475569;">
                     <h3><i class="ri-sword-line"></i> 白虎 (金)</h3>
-                    <div><span class="tag">灾厄</span> <span class="tag">行动力</span></div>
-                    <p><strong>实战：</strong> 脾气暴躁，像炸药桶。但也代表极强的行动力和执行力，警察、军人多临白虎。</p>
+                    <div class="spirit-tags"><span class="tag">刚猛</span> <span class="tag">血光</span> <span class="tag">行动力</span></div>
+                    <p><strong>实战：</strong> 性格果断刚烈，像一点即着的炸药桶；也代表极强执行力，医护、军警、高管常见。</p>
+                    <span class="spirit-bg-char">虎</span>
                 </div>
-                <div class="card">
+                <div class="spirit-card" style="--sp-color: #2563eb;">
                     <h3><i class="ri-ghost-line"></i> 玄武 (水)</h3>
-                    <div><span class="tag">暗昧</span> <span class="tag">潜意识</span></div>
-                    <p><strong>实战：</strong> 聪明但心机重，不想让人知道的秘密。测感情主暧昧、偷情或深层欲望。</p>
+                    <div class="spirit-tags"><span class="tag">暗昧</span> <span class="tag">城府</span> <span class="tag">潜意识</span></div>
+                    <p><strong>实战：</strong> 聪明敏锐但心事重重，藏着不想让人知道的秘密。测感情主地下恋、暧昧或暗中试探。</p>
+                    <span class="spirit-bg-char">玄</span>
                 </div>
             </div>
         </div>
-    </div>
+    </section>
 
     <!-- 核心体系 -->
-    <div class="section-white">
+    <section class="section-gray">
         <div class="section-title">
-            <h2>核心体系</h2>
-            <p>基于京房八宫，融合现代心理博弈</p>
+            <h2>核心体系 · 理象神合一</h2>
+            <p>承袭京房八宫法度，融合现代心理博弈推演</p>
             <span></span>
         </div>
         <div class="container">
-            <div class="feature-grid">
-                <div class="feature-item">
-                    <i class="ri-mind-map"></i>
-                    <h3>理 (Logic)</h3>
-                    <p>五行生克，严密的逻辑推演。旺衰、冲合、刑害，构建吉凶的底层代码。</p>
+            <div class="pillar-grid">
+                <div class="pillar-card">
+                    <span class="pillar-num">01</span>
+                    <div class="pillar-icon"><i class="ri-mind-map"></i></div>
+                    <h3>理 · 逻辑骨血</h3>
+                    <p>严格恪守日月生克权限、旺相休囚、动变进退与空破墓绝，搭建判断吉凶与应期的底层硬核逻辑。</p>
                 </div>
-                <div class="feature-item">
-                    <i class="ri-image-line"></i>
-                    <h3>象 (Image)</h3>
-                    <p>卦象万物，万物皆有象。通过爻位、八卦之象，还原事情的真实场景。</p>
+                <div class="pillar-card">
+                    <span class="pillar-num">02</span>
+                    <div class="pillar-icon"><i class="ri-image-line"></i></div>
+                    <h3>象 · 还原实景</h3>
+                    <p>以八卦万象、六亲取用、三才爻位与游魂归魂，拼出人物身份、空间远近与事件发生的真实场景。</p>
                 </div>
-                <div class="feature-item">
-                    <i class="ri-psychotherapy-line"></i>
-                    <h3>神 (Spirit)</h3>
-                    <p>六神心法，透视人性。结合青龙、螣蛇等神煞，精准侧写当事人的心理状态。</p>
+                <div class="pillar-card">
+                    <span class="pillar-num">03</span>
+                    <div class="pillar-icon"><i class="ri-psychotherapy-line"></i></div>
+                    <h3>神 · 透视人心</h3>
+                    <p>结合青龙、螣蛇、勾陈等六神心法，精准侧写当事人不敢言说的顾虑、欲望与决策心理状态。</p>
                 </div>
             </div>
         </div>
-    </div>
+    </section>
 
-    <!-- 应用场景 -->
-    <div class="section-gray">
+    <!-- 实战应用场景 + 收尾 CTA -->
+    <section class="section-white">
         <div class="section-title">
             <h2>实战应用</h2>
-            <p>六爻可以解决生活中的哪些具体问题？</p>
+            <p>从日常抉择到长远规划，六爻可以为你解决哪些具体难题？</p>
             <span></span>
         </div>
         <div class="container">
             <div class="app-grid">
-                <a href="wiki.html#liuqin" class="app-card">
+                <a href="wiki.html#fenlei" class="app-card">
                     <div class="app-icon"><i class="ri-briefcase-line"></i></div>
                     <div class="app-content">
                         <h3>事业前程</h3>
-                        <p>测升迁、求职、跳槽。看官鬼（职位）与父爻（单位）的生克关系。</p>
+                        <p>测升迁、求职、跳槽。看官鬼（职位）与父母（单位平台）的旺衰生克与化进退。</p>
                     </div>
                 </a>
-                <a href="wiki.html#liuqin" class="app-card">
+                <a href="wiki.html#fenlei" class="app-card">
                     <div class="app-icon"><i class="ri-money-cny-circle-line"></i></div>
                     <div class="app-content">
                         <h3>财运投资</h3>
-                        <p>测生意、股票、借贷。看妻财爻的旺衰与子孙爻（财源）的动静。</p>
+                        <p>测副业、合伙、借贷。看妻财爻旺衰、子孙财源是否生扶，警惕兄弟劫财与应爻空亡。</p>
                     </div>
                 </a>
                 <a href="cases.html" class="app-card">
                     <div class="app-icon"><i class="ri-heart-2-line"></i></div>
                     <div class="app-content">
                         <h3>情感婚姻</h3>
-                        <p>测正缘、分手、复合。世应代表双方态度，六合六冲看结局。</p>
+                        <p>测正缘、暧昧、复合。世应看双方态度与步调，六合六冲与动变看关系走向。</p>
                     </div>
                 </a>
-                <a href="wiki.html#liuqin" class="app-card">
+                <a href="wiki.html#fenlei" class="app-card">
                     <div class="app-icon"><i class="ri-hospital-line"></i></div>
                     <div class="app-content">
-                        <h3>健康疾病</h3>
-                        <p>测病症、安危。官鬼代表病灶，子孙代表医药/医生。</p>
+                        <h3>健康与出行</h3>
+                        <p>测病症、手术、远行安危。官鬼为病灶，子孙为医药福神，兼辨近病与久病冲合。</p>
                     </div>
                 </a>
             </div>
+
+            <div class="cta-banner">
+                <h3>心中若有疑，不妨静心起一卦</h3>
+                <p>支持模拟三枚铜钱手摇起卦与手动装卦，自动标注世应、六亲、六神、旬空与月破。</p>
+                <div style="display:flex; justify-content:center; flex-wrap:wrap; gap:14px;">
+                    <a href="paipan.html" class="btn-luxe-primary"><i class="ri-copper-coin-line"></i> 进入在线排盘</a>
+                    <a href="wiki.html#qigua" class="btn-luxe-ghost"><i class="ri-compass-line"></i> 先看新手入门教程</a>
+                </div>
+            </div>
         </div>
-    </div>
+    </section>
 </main>
 
 <footer>
     <p>&copy; 2025 景言易学 | 依据《京房纳甲》体系构建</p>
 </footer>
 
-<script src="script.js"></script>
+<script src="liuyao-engine.js?v=20261130c"></script>
+<script src="script.js?v=20261130c"></script>
+<script src="visual-effects.js?v=20261130c"></script>
+<script>
+(() => {
+    const el = document.getElementById('hero-live-ganzhi');
+    if (!el || typeof LiuYaoEngine === 'undefined') return;
+    function refreshHeroClock() {
+        const gz = LiuYaoEngine.getGanZhiDate(new Date());
+        const sc = (typeof SixYaoVisuals !== 'undefined') ? SixYaoVisuals.getCurrentShichenInfo() : null;
+        const shichenText = sc ? ` · ${sc.data.name}(${sc.data.alias})` : '';
+        el.textContent = `${gz.ganzhiStr}${shichenText} · 旬空 ${gz.kongwang}`;
+    }
+    refreshHeroClock();
+    setInterval(refreshHeroClock, 10000);
+})();
+</script>
 </body>
 </html>

@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>实战案例 | 景言易学</title>
     <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="style.css?v=20261130b">
 </head>
 <body>
 
@@ -16,10 +16,12 @@
             <li><a href="index.html">首页</a></li>
             <li><a href="wiki.html">知识库</a></li>
             <li><a href="cases.html" class="active">实战案例</a></li>
-            <li><button id="theme-toggle-btn" class="theme-toggle"><i class="ri-moon-line"></i></button></li>
+            <li><a href="paipan.html">在线排盘</a></li>
+            <li><button id="theme-toggle-btn" class="theme-toggle" type="button" aria-label="切换深浅主题"><svg class="theme-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z"/></svg><span>夜间</span></button></li>
         </ul>
     </nav>
 </header>
+<div class="reading-progress-bar" id="reading-progress-bar"></div>
 
 <main>
     <div class="wiki-layout">
@@ -30,10 +32,20 @@
                 <!-- JS 填充 -->
             </ul>
         </div>
-        
-        <!-- 内容区：文章将由 JS 自动生成 -->
-        <div class="wiki-content" id="cases-container">
-            <!-- JS 填充 -->
+
+        <!-- 内容区：筛选栏 + 案例列表 -->
+        <div class="wiki-content">
+            <div class="filter-bar">
+                <div class="search-input-wrap">
+                    <i class="ri-search-line"></i>
+                    <input type="text" id="case-search-input" class="search-input" placeholder="搜索案例标题、卦名、标签或关键词（如：感情、跳槽、空亡）...">
+                </div>
+                <div class="tag-filter-list" id="case-tag-filters"></div>
+            </div>
+
+            <div id="cases-container">
+                <!-- JS 填充 -->
+            </div>
         </div>
     </div>
 </main>
@@ -42,15 +54,11 @@
     <p>&copy; 2025 景言易学 | 依据《京房纳甲》体系构建</p>
 </footer>
 
-<!-- 先引入数据文件 -->
-<script src="cases-data.js"></script>
-<!-- 再引入逻辑文件 -->
-<script src="script.js"></script>
-
+<script src="cases-data.js?v=20261130d"></script>
+<script src="script.js?v=20261130b"></script>
 <script>
-    // 页面加载完成后，获取并渲染案例
     document.addEventListener('DOMContentLoaded', () => {
-        // 直接调用 script.js 里的渲染函数
+        initCaseFilters();
         loadCases();
     });
 </script>

@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>在线排盘 | 景言易学</title>
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
+    <link rel="stylesheet" href="style.css?v=20261130">
+</head>
+<body>
+
+<header>
+    <a href="index.html" class="logo">景言<span>易学</span></a>
+    <nav>
+        <ul>
+            <li><a href="index.html">首页</a></li>
+            <li><a href="wiki.html">知识库</a></li>
+            <li><a href="cases.html">实战案例</a></li>
+            <li><a href="paipan.html" class="active">在线排盘</a></li>
+            <li><button id="theme-toggle-btn" class="theme-toggle" type="button" aria-label="切换深浅主题"><svg class="theme-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z"/></svg><span>夜间</span></button></li>
+        </ul>
+    </nav>
+</header>
+
+<main>
+    <div class="paipan-container">
+        <div class="section-title" style="margin-bottom: 24px;">
+            <h2>在线六爻排盘</h2>
+            <p>京房纳甲 · 铜钱摇卦 / 手动装卦，自动计算世应、六亲、六神与旬空</p>
+            <span></span>
+        </div>
+
+        <div class="paipan-card">
+            <div class="search-input-wrap" style="margin-bottom: 18px;">
+                <i class="ri-questionnaire-line"></i>
+                <input type="text" id="question-input" class="search-input" placeholder="输入所测之事（例如：测近期跳槽是否顺利？）">
+            </div>
+
+            <div class="paipan-tabs">
+                <button class="paipan-tab active" data-mode="coin"><i class="ri-copper-coin-line"></i> 铜钱摇卦</button>
+                <button class="paipan-tab" data-mode="manual"><i class="ri-sliders-line"></i> 手动指定</button>
+            </div>
+
+            <!-- 铜钱摇卦区 -->
+            <div id="mode-coin">
+                <div class="coin-stage">
+                    <div class="coin" id="coin-1">字</div>
+                    <div class="coin" id="coin-2">背</div>
+                    <div class="coin" id="coin-3">字</div>
+                </div>
+                <div class="cast-progress" id="cast-progress">
+                    <span class="cast-step" data-idx="0">初爻：待摇</span>
+                    <span class="cast-step" data-idx="1">二爻：待摇</span>
+                    <span class="cast-step" data-idx="2">三爻：待摇</span>
+                    <span class="cast-step" data-idx="3">四爻：待摇</span>
+                    <span class="cast-step" data-idx="4">五爻：待摇</span>
+                    <span class="cast-step" data-idx="5">上爻：待摇</span>
+                </div>
+                <div class="paipan-actions">
+                    <button class="btn-action" id="btn-toss-one"><i class="ri-hand-coin-line"></i> 摇一爻 (第 <span id="next-yao-num">1</span> 爻)</button>
+                    <button class="btn-action secondary" id="btn-toss-all"><i class="ri-flashlight-line"></i> 一键起卦</button>
+                    <button class="btn-action secondary" id="btn-reset"><i class="ri-refresh-line"></i> 重置</button>
+                </div>
+            </div>
+
+            <!-- 手动指定区 -->
+            <div id="mode-manual" style="display: none;">
+                <div class="manual-grid" id="manual-grid"></div>
+                <div class="paipan-actions">
+                    <button class="btn-action" id="btn-manual-cast"><i class="ri-compass-3-line"></i> 生成排盘</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 排盘结果展示区 -->
+        <div id="paipan-result" style="display: none;">
+            <div class="paipan-card">
+                <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:10px;">
+                    <h3 style="margin:0;" id="result-title">排盘结果</h3>
+                    <button class="btn-action secondary" id="btn-copy-gua" style="padding:6px 14px; font-size:0.85em;">
+                        <i class="ri-file-copy-line"></i> 复制文本排盘
+                    </button>
+                </div>
+                <div id="gua-output"></div>
+            </div>
+        </div>
+    </div>
+</main>
+
+<footer>
+    <p>&copy; 2025 景言易学 | 依据《京房纳甲》体系构建</p>
+</footer>
+
+<script src="liuyao-engine.js?v=20261130"></script>
+<script src="script.js?v=20261130"></script>
+<script>
+(() => {
+    const YAO_NAMES = ['初爻', '二爻', '三爻', '四爻', '五爻', '上爻'];
+    const VAL_LABELS = { 6: '老阴 ×', 7: '少阳 —', 8: '少阴 --', 9: '老阳 ○' };
+    let yaoValues = [];
+    let lastResult = null;
+
+    // 切换模式
+    document.querySelectorAll('.paipan-tab').forEach(tab => {
+        tab.addEventListener('click', () => {
+            document.querySelectorAll('.paipan-tab').forEach(t => t.classList.remove('active'));
+            tab.classList.add('active');
+            const mode = tab.dataset.mode;
+            document.getElementById('mode-coin').style.display = mode === 'coin' ? '' : 'none';
+            document.getElementById('mode-manual').style.display = mode === 'manual' ? '' : 'none';
+        });
+    });
+
+    // 初始化手动选择器（上爻到初爻）
+    const manualGrid = document.getElementById('manual-grid');
+    for (let i = 5; i >= 0; i--) {
+        const row = document.createElement('div');
+        row.className = 'manual-row';
+        row.innerHTML = `
+            <strong>${YAO_NAMES[i]}</strong>
+            <select id="manual-yao-${i}">
+                <option value="7">少阳（阳静 —）</option>
+                <option value="8">少阴（阴静 --）</option>
+                <option value="9">老阳（阳动 ○）</option>
+                <option value="6">老阴（阴动 ×）</option>
+            </select>
+        `;
+        manualGrid.appendChild(row);
+    }
+
+    function tossThreeCoins() {
+        // 每枚铜钱：字(阴)=2，背(阳)=3；三枚相加 6/7/8/9
+        const coins = [0, 1, 2].map(() => (Math.random() < 0.5 ? 2 : 3));
+        const sum = coins[0] + coins[1] + coins[2];
+        return { coins, sum };
+    }
+
+    function updateProgress() {
+        document.querySelectorAll('.cast-step').forEach((el, idx) => {
+            if (yaoValues[idx]) {
+                el.classList.add('done');
+                el.textContent = `${YAO_NAMES[idx]}：${VAL_LABELS[yaoValues[idx]]}`;
+            } else {
+                el.classList.remove('done');
+                el.textContent = `${YAO_NAMES[idx]}：待摇`;
+            }
+        });
+        const nextNum = document.getElementById('next-yao-num');
+        const btnOne = document.getElementById('btn-toss-one');
+        if (yaoValues.length < 6) {
+            nextNum.textContent = yaoValues.length + 1;
+            btnOne.disabled = false;
+        } else {
+            btnOne.disabled = true;
+            renderResult(yaoValues);
+        }
+    }
+
+    function renderResult(values) {
+        const res = LiuYaoEngine.castHexagram(values, new Date());
+        lastResult = res;
+        const q = document.getElementById('question-input').value.trim();
+        document.getElementById('result-title').textContent = q ? `所测：${q}` : `排盘结果：${res.ben.rawName}${res.bian ? ' 之 ' + res.bian.rawName : ' (静卦)'}`;
+        const output = document.getElementById('gua-output');
+        output.innerHTML = renderGuaPanel(res.meta, res.ben, res.bian);
+        bindGuaHoverSync(output);
+        document.getElementById('paipan-result').style.display = '';
+        document.getElementById('paipan-result').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+
+    document.getElementById('btn-toss-one').addEventListener('click', () => {
+        if (yaoValues.length >= 6) return;
+        const { coins, sum } = tossThreeCoins();
+        coins.forEach((c, idx) => {
+            const el = document.getElementById(`coin-${idx + 1}`);
+            el.classList.remove('spinning');
+            void el.offsetWidth;
+            el.classList.add('spinning');
+            el.textContent = c === 3 ? '背' : '字';
+        });
+        yaoValues.push(sum);
+        updateProgress();
+    });
+
+    document.getElementById('btn-toss-all').addEventListener('click', () => {
+        yaoValues = Array.from({ length: 6 }, () => tossThreeCoins().sum);
+        updateProgress();
+    });
+
+    document.getElementById('btn-reset').addEventListener('click', () => {
+        yaoValues = [];
+        document.getElementById('paipan-result').style.display = 'none';
+        updateProgress();
+    });
+
+    document.getElementById('btn-manual-cast').addEventListener('click', () => {
+        const vals = Array.from({ length: 6 }, (_, i) => Number(document.getElementById(`manual-yao-${i}`).value));
+        renderResult(vals);
+    });
+
+    document.getElementById('btn-copy-gua').addEventListener('click', () => {
+        if (!lastResult) return;
+        const q = document.getElementById('question-input').value.trim() || '未填写';
+        const lines = lastResult.ben.lines.map(l =>
+            `${l.info} ${l.type === 'yang' ? '━━━' : '━ ━'}${l.moving ? (l.type === 'yang' ? '○' : '×') : ' '} ${l.shi ? '世' : (l.ying ? '应' : '  ')} ${l.dizhi || ''}`
+        ).join('\n');
+        const text = `【景言易学 · 六爻排盘】\n所测：${q}\n时间：${lastResult.meta.time}\n干支：${lastResult.meta.ganzhi}\n旬空：${lastResult.meta.kongwang} | ${lastResult.meta.shensha}\n本卦：${lastResult.ben.name}${lastResult.bian ? '\n' + lastResult.bian.name : ''}\n\n${lines}`;
+        navigator.clipboard.writeText(text).then(() => {
+            const btn = document.getElementById('btn-copy-gua');
+            btn.innerHTML = '<i class="ri-check-line"></i> 已复制';
+            setTimeout(() => { btn.innerHTML = '<i class="ri-file-copy-line"></i> 复制文本排盘'; }, 1800);
+        });
+    });
+})();
+</script>
+</body>
+</html>

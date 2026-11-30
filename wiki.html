@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>知识库 | 景言易学</title>
     <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="style.css?v=20261130h">
 </head>
 <body>
 
@@ -16,79 +16,280 @@
             <li><a href="index.html">首页</a></li>
             <li><a href="wiki.html" class="active">知识库</a></li>
             <li><a href="cases.html">实战案例</a></li>
-            <li><button id="theme-toggle-btn" class="theme-toggle"><i class="ri-moon-line"></i></button></li>
+            <li><a href="paipan.html">在线排盘</a></li>
+            <li><button id="theme-toggle-btn" class="theme-toggle" type="button" aria-label="切换深浅主题"><svg class="theme-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z"/></svg><span>夜间</span></button></li>
         </ul>
     </nav>
 </header>
+<div class="reading-progress-bar" id="reading-progress-bar"></div>
 
 <main>
     <div class="wiki-layout">
         <!-- 侧边栏 -->
         <div class="sidebar">
-            <h4>第一卷：筑基篇</h4>
+            <div class="search-input-wrap" style="margin-bottom: 16px;">
+                <i class="ri-search-line"></i>
+                <input type="text" id="wiki-search-input" class="search-input" placeholder="检索知识点..." style="font-size:0.85em; padding:7px 10px 7px 32px;">
+            </div>
+            <h4>第一卷：筑基入门</h4>
             <ul>
-                <li><a href="#wuxing" onclick="scrollToId('wuxing')">五行生克</a></li>
-                <li><a href="#bagua" onclick="scrollToId('bagua')">八卦万象</a></li>
-                <li><a href="#ganzhi" onclick="scrollToId('ganzhi')">天干地支 (完整版)</a></li>
-                <li><a href="#shiying" onclick="scrollToId('shiying')">世应与爻位</a></li>
-                <li><a href="#liuqin" onclick="scrollToId('liuqin')">六亲取用</a></li>
-                <li><a href="#liushen" onclick="scrollToId('liushen')">六神神煞</a></li>
+                <li><a href="#qigua" onclick="scrollToId('qigua')">起卦与装卦全流程</a></li>
+                <li><a href="#duofa" onclick="scrollToId('duofa')">多元起卦法：时间与报数</a></li>
+                <li><a href="#wuxing" onclick="scrollToId('wuxing')">五行生克与旺相休囚死</a></li>
+                <li><a href="#bagua" onclick="scrollToId('bagua')">八卦万象与先后天方位</a></li>
+                <li><a href="#ganzhi" onclick="scrollToId('ganzhi')">天干地支与十二时辰</a></li>
+                <li><a href="#najia" onclick="scrollToId('najia')">京房八宫与纳甲装卦</a></li>
+                <li><a href="#shiying" onclick="scrollToId('shiying')">世应与爻位取象</a></li>
+                <li><a href="#liuqin" onclick="scrollToId('liuqin')">六亲取用与用神原则</a></li>
+                <li><a href="#liushen" onclick="scrollToId('liushen')">六神心法与常用神煞</a></li>
             </ul>
-            <h4>第二卷：神机篇</h4>
+            <h4>第二卷：断卦心法</h4>
             <ul>
+                <li><a href="#yueri" onclick="scrollToId('yueri')">月建日辰与生克权限</a></li>
+                <li><a href="#wangshuai" onclick="scrollToId('wangshuai')">旺衰量化判定天平</a></li>
                 <li><a href="#shenxing" onclick="scrollToId('shenxing')">五神角色 (元忌仇闲)</a></li>
                 <li><a href="#changsheng" onclick="scrollToId('changsheng')">长生十二宫</a></li>
-                <li><a href="#dongjing" onclick="scrollToId('dongjing')">动静之机 (化进退/暗动)</a></li>
+                <li><a href="#dongjing" onclick="scrollToId('dongjing')">动静之机与动变图谱</a></li>
+                <li><a href="#yuepo-andong" onclick="scrollToId('yuepo-andong')">月破、日破与暗动专论</a></li>
+                <li><a href="#zhuyao" onclick="scrollToId('zhuyao')">动爻博弈：贪生/贪合忘克</a></li>
                 <li><a href="#feifu" onclick="scrollToId('feifu')">飞神与伏神</a></li>
-                <li><a href="#kongwang" onclick="scrollToId('kongwang')">空亡与墓绝</a></li>
-                <li><a href="#chonghe" onclick="scrollToId('chonghe')">冲合与反伏</a></li>
+                <li><a href="#kongwang" onclick="scrollToId('kongwang')">旬空与真空假空</a></li>
+                <li><a href="#muku" onclick="scrollToId('muku')">墓库专论：何为墓何为库</a></li>
+                <li><a href="#chonghe" onclick="scrollToId('chonghe')">六合、六冲与三合局</a></li>
+                <li><a href="#fanyin-fuyin" onclick="scrollToId('fanyin-fuyin')">反吟与伏吟专论</a></li>
                 <li><a href="#yougui" onclick="scrollToId('yougui')">游魂与归魂</a></li>
+                <li><a href="#jinzhuan" onclick="scrollToId('jinzhuan')">卦身与特殊格局</a></li>
             </ul>
-            <h4>第三卷：实战分类</h4>
+            <h4>第三卷：实战总纲</h4>
             <ul>
-                <li><a href="#fenlei" onclick="scrollToId('fenlei')">财运/事业/婚姻/健康/考试</a></li>
+                <li><a href="#duangua-sop" onclick="scrollToId('duangua-sop')">六爻断卦标准六步法</a></li>
+                <li><a href="#daizhan" onclick="scrollToId('daizhan')">六亲转换与代占秘法</a></li>
+                <li><a href="#fenlei" onclick="scrollToId('fenlei')">实战分类断语</a></li>
+                <li><a href="#yingqi" onclick="scrollToId('yingqi')">应期判断总诀</a></li>
+                <li><a href="#jiji" onclick="scrollToId('jiji')">断卦避坑与经典古诀</a></li>
+                <li><a href="#liushisi" onclick="scrollToId('liushisi')">六十四卦八宫速查全景表</a></li>
             </ul>
         </div>
 
         <!-- 内容区 -->
         <div class="wiki-content">
-            
-            <!-- ================= 第一卷：筑基篇 ================= -->
+
+            <!-- ================= 第一卷：筑基入门 ================= -->
+            <article id="qigua" class="wiki-article">
+                <h2>起卦与装卦全流程</h2>
+                <p>六爻预测学源出西汉京房《京氏易传》，以三枚铜钱摇卦最为正宗。核心原则是<strong>“不动不占，无事不占，一卦一问”</strong>——心诚意专时，天地气机才会准确映入卦象之中。</p>
+
+                <!-- 图解1：铜钱四象与装卦五步流程 -->
+                <div class="diagram-card">
+                    <div class="diagram-title"><i class="ri-copper-coin-line"></i>图解 1-A：三枚铜钱四象对照图（以“字”为阴2，“背”为阳3）</div>
+                    <div class="coin-quad-grid">
+                        <div class="coin-quad-card">
+                            <div class="mini-coins"><span class="mini-coin bei">背</span><span class="mini-coin zi">字</span><span class="mini-coin zi">字</span></div>
+                            <div class="mini-yao"><div class="mini-yao-bar"></div></div>
+                            <div class="coin-quad-name">少阳 (7)</div>
+                            <div class="coin-quad-desc">一背二字 · 阳静爻<br>记作 <code>、</code>，不动不变</div>
+                        </div>
+                        <div class="coin-quad-card">
+                            <div class="mini-coins"><span class="mini-coin bei">背</span><span class="mini-coin bei">背</span><span class="mini-coin zi">字</span></div>
+                            <div class="mini-yao yin"><div class="mini-yao-bar"></div></div>
+                            <div class="coin-quad-name">少阴 (8)</div>
+                            <div class="coin-quad-desc">二背一字 · 阴静爻<br>记作 <code>、、</code>，不动不变</div>
+                        </div>
+                        <div class="coin-quad-card is-moving-card">
+                            <div class="mini-coins"><span class="mini-coin bei">背</span><span class="mini-coin bei">背</span><span class="mini-coin bei">背</span></div>
+                            <div class="mini-yao"><div class="mini-yao-bar"></div><span class="mini-yao-mark">○</span></div>
+                            <div class="coin-quad-name">老阳 (9 · 动)</div>
+                            <div class="coin-quad-desc">三背同出 · 阳极必变<br>记作 <code>○</code>，变卦化为阴爻</div>
+                        </div>
+                        <div class="coin-quad-card is-moving-card">
+                            <div class="mini-coins"><span class="mini-coin zi">字</span><span class="mini-coin zi">字</span><span class="mini-coin zi">字</span></div>
+                            <div class="mini-yao yin"><div class="mini-yao-bar"></div><span class="mini-yao-mark">×</span></div>
+                            <div class="coin-quad-name">老阴 (6 · 动)</div>
+                            <div class="coin-quad-desc">三字同出 · 阴极必变<br>记作 <code>×</code>，变卦化为阳爻</div>
+                        </div>
+                    </div>
+                    <p class="diagram-caption">摇卦口诀：<strong>“由下往上画，一摇初爻起，六摇上爻成；一背画单（阳），二背画拆（阴），三背画重（阳动），三字画交（阴动）。”</strong></p>
+                </div>
+
+                <div class="diagram-card">
+                    <div class="diagram-title"><i class="ri-route-line"></i>图解 1-B：手工装卦五步标准流程</div>
+                    <div class="flow-pipeline">
+                        <div class="flow-step">
+                            <span class="flow-step-num">1</span>
+                            <h5>成卦定名</h5>
+                            <p>摇出六爻定本卦与变卦（有动爻才出变卦）</p>
+                        </div>
+                        <div class="flow-arrow">→</div>
+                        <div class="flow-step">
+                            <span class="flow-step-num">2</span>
+                            <h5>寻宫安世应</h5>
+                            <p>依据八宫归属确定卦宫五行及世爻、应爻位置</p>
+                        </div>
+                        <div class="flow-arrow">→</div>
+                        <div class="flow-step">
+                            <span class="flow-step-num">3</span>
+                            <h5>纳甲配地支</h5>
+                            <p>内卦、外卦分别装入对应的天干与十二地支</p>
+                        </div>
+                        <div class="flow-arrow">→</div>
+                        <div class="flow-step">
+                            <span class="flow-step-num">4</span>
+                            <h5>定六亲六神</h5>
+                            <p>以本宫五行为“我”配六亲，以日干起六神</p>
+                        </div>
+                        <div class="flow-arrow">→</div>
+                        <div class="flow-step">
+                            <span class="flow-step-num">5</span>
+                            <h5>标日月空煞</h5>
+                            <p>写明月建、日辰、旬空、月破及常用神煞</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="highlight-box">
+                    <strong>新手起卦三大铁律：</strong><br>
+                    1. <strong>一事一卦：</strong> 切忌同一件事不合心意就反复摇卦，所谓“再三渎，渎则不告”。<br>
+                    2. <strong>先写时间：</strong> 摇卦前先记下公历时间与干支（月建、日辰），因为日月是衡量一切爻旺衰的标尺。<br>
+                    3. <strong>动必有因：</strong> 静卦看世应与日月，动卦先看动爻与变爻——神机皆藏于发动之处。
+                </div>
+            </article>
+
+            <article id="duofa" class="wiki-article">
+                <h2>多元起卦法：时间与报数</h2>
+                <p>手里没有铜钱时，也可沿用邵康节《梅花易数》的<strong>时间起卦</strong>与<strong>报数起卦</strong>法取象，再装入京房六爻纳甲体系断事。关键口诀：<strong>“先天八卦定数，除八取余作卦，除六取余作动。”</strong></p>
+
+                <!-- 图解：时间与报数起卦公式图 -->
+                <div class="diagram-card">
+                    <div class="diagram-title"><i class="ri-calculator-line"></i>图解：时间起卦 &amp; 报数起卦三步公式图</div>
+                    <div class="matrix-grid">
+                        <div class="matrix-card">
+                            <h5>第一步：求上卦（外卦） <span class="matrix-badge">÷ 8 取余</span></h5>
+                            <p><strong>时间法：</strong> (年支数 + 农历月 + 农历日) ÷ 8<br><strong>报数法：</strong> 第一个数 ÷ 8（余0取8＝坤）</p>
+                        </div>
+                        <div class="matrix-card">
+                            <h5>第二步：求下卦（内卦） <span class="matrix-badge">÷ 8 取余</span></h5>
+                            <p><strong>时间法：</strong> (年支数 + 月 + 日 + 时支数) ÷ 8<br><strong>报数法：</strong> 第二个数 ÷ 8（余0取8＝坤）</p>
+                        </div>
+                        <div class="matrix-card">
+                            <h5>第三步：求动爻（仅1个） <span class="matrix-badge">÷ 6 取余</span></h5>
+                            <p><strong>时间法：</strong> (年支 + 月 + 日 + 时支) ÷ 6<br><strong>报数法：</strong> (数一 + 数二 + 时支数) ÷ 6（余0取6＝上爻）</p>
+                        </div>
+                    </div>
+                    <p class="diagram-caption"><strong>先天八卦序数：</strong> 1乾 · 2兑 · 3离 · 4震 · 5巽 · 6坎 · 7艮 · 8坤 ｜ <strong>地支序数：</strong> 子1 丑2 寅3 卯4 辰5 巳6 午7 未8 申9 酉10 戌11 亥12</p>
+                </div>
+
+                <p><strong>举个例子：</strong> 若甲辰年（辰=5）三月（3）十五（15）午时（午=7）起卦：上卦 `(5+3+15)=23 ÷ 8` 余 <strong>7（艮为上）</strong>；下卦 `(23+7)=30 ÷ 8` 余 <strong>6（坎为下）</strong>，得《山水蒙》；动爻 `30 ÷ 6` 整除余0取 <strong>6（上爻动）</strong>。</p>
+            </article>
+
             <article id="wuxing" class="wiki-article">
-                <h2>五行生克</h2>
-                <p>五行是宇宙能量的五种状态，也是六爻断卦的底层逻辑。</p>
+                <h2>五行生克与旺相休囚死</h2>
+                <p>五行是宇宙能量的五种状态，也是六爻断卦的底层逻辑。不仅要懂谁生谁、谁克谁，更要懂五行在不同季节（月令）下的强弱盛衰。</p>
                 <div class="highlight-box">
                     <strong>生克口诀：</strong><br>
                     相生（顺位）：木生火，火生土，土生金，金生水，水生木。<br>
                     相克（隔位）：木克土，土克水，水克火，火克金，金克木。
                 </div>
+                <div class="wiki-visual-box" data-widget="wuxing-meteor"></div>
                 <p><strong>生克辩证：</strong></p>
                 <ul>
-                    <li><strong>相生：</strong> 滋润、帮助、来源。</li>
-                    <li><strong>相克：</strong> 制约、管理、伤害。</li>
-                    <li><strong>相乘：</strong> 克制太过（如金衰遇火，必见销熔）。</li>
-                    <li><strong>相侮：</strong> 反克（如金能克木，木坚金缺）。</li>
+                    <li><strong>相生：</strong> 滋润、帮助、来源。但“水多木漂、火炎土燥、土多金埋”，过旺反成病。</li>
+                    <li><strong>相克：</strong> 制约、管理、伤害。但“旺木能克土，衰金难砍柴”。</li>
+                    <li><strong>相乘：</strong> 克制太过（如金衰遇旺火，必见销熔）。</li>
+                    <li><strong>相侮：</strong> 反克（如金弱木坚，反伤其锋）。</li>
                 </ul>
+
+                <h3>四季旺相休囚死（月令能量表）</h3>
+                <p>口诀：<strong>“当令者旺，我生者相，生我者休，克我者囚，我克者死。”</strong></p>
+                <div class="table-wrap">
+                    <table class="compact-table">
+                        <tr><th>季节（月支）</th><th>旺（极强）</th><th>相（次强）</th><th>休（泄气）</th><th>囚（受制）</th><th>死（最弱）</th></tr>
+                        <tr><td>春（寅卯月）</td><td class="wx-木">木</td><td class="wx-火">火</td><td class="wx-水">水</td><td class="wx-金">金</td><td class="wx-土">土</td></tr>
+                        <tr><td>夏（巳午月）</td><td class="wx-火">火</td><td class="wx-土">土</td><td class="wx-木">木</td><td class="wx-水">水</td><td class="wx-金">金</td></tr>
+                        <tr><td>秋（申酉月）</td><td class="wx-金">金</td><td class="wx-水">水</td><td class="wx-土">土</td><td class="wx-火">火</td><td class="wx-木">木</td></tr>
+                        <tr><td>冬（亥子月）</td><td class="wx-水">水</td><td class="wx-木">木</td><td class="wx-金">金</td><td class="wx-土">土</td><td class="wx-火">火</td></tr>
+                        <tr><td>四季末（辰戌丑未月）</td><td class="wx-土">土</td><td class="wx-金">金</td><td class="wx-火">火</td><td class="wx-木">木</td><td class="wx-水">水</td></tr>
+                    </table>
+                </div>
             </article>
 
             <article id="bagua" class="wiki-article">
-                <h2>八卦万象</h2>
+                <h2>八卦万象与先后天方位</h2>
+                <p>八卦由三条阴阳爻组合而成。<strong>先天八卦定卦数</strong>（乾1兑2离3震4巽5坎6艮7坤8），<strong>后天八卦定方位与五行</strong>（六爻与风水主要用后天方位：上南离火、下北坎水、左东震木、右西兑金）。</p>
+
+                <!-- 图解2：后天八卦方位与五行罗盘 SVG -->
+                <div class="diagram-card">
+                    <div class="diagram-title"><i class="ri-compass-3-line"></i>图解 2：后天八卦方位与五行分布图（传统上南下北）</div>
+                    <svg class="diagram-svg" viewBox="0 0 420 340" aria-label="后天八卦方位图">
+                        <circle class="anim-slow-spin" cx="210" cy="170" r="128" fill="none" stroke="var(--border-color)" stroke-width="1.5" stroke-dasharray="5 4"/>
+                        <circle cx="210" cy="170" r="64" fill="var(--paper-color)" stroke="var(--accent-color)" stroke-width="1.8"/>
+                        <line x1="210" y1="42" x2="210" y2="298" stroke="var(--border-color)" stroke-width="1"/>
+                        <line x1="82" y1="170" x2="338" y2="170" stroke="var(--border-color)" stroke-width="1"/>
+                        <line x1="119" y1="79" x2="301" y2="261" stroke="var(--border-color)" stroke-width="1"/>
+                        <line x1="301" y1="79" x2="119" y2="261" stroke="var(--border-color)" stroke-width="1"/>
+                        <!-- 中心 -->
+                        <text x="210" y="164" text-anchor="middle" fill="var(--accent-color)" font-size="16" font-weight="bold">后天八卦</text>
+                        <text x="210" y="185" text-anchor="middle" fill="var(--text-secondary)" font-size="11">戴九履一 · 左三右七</text>
+                        <!-- 8卦节点 -->
+                        <g transform="translate(210,36)">
+                            <rect x="-44" y="-22" width="88" height="44" rx="8" fill="var(--paper-color)" stroke="#ef4444" stroke-width="1.5"/>
+                            <text y="-2" text-anchor="middle" fill="var(--text-primary)" font-size="13" font-weight="bold">☲ 离 · 火</text>
+                            <text y="14" text-anchor="middle" fill="var(--text-secondary)" font-size="10">正南 (9)</text>
+                        </g>
+                        <g transform="translate(312,72)">
+                            <rect x="-44" y="-22" width="88" height="44" rx="8" fill="var(--paper-color)" stroke="#d97706" stroke-width="1.5"/>
+                            <text y="-2" text-anchor="middle" fill="var(--text-primary)" font-size="13" font-weight="bold">☷ 坤 · 土</text>
+                            <text y="14" text-anchor="middle" fill="var(--text-secondary)" font-size="10">西南 (2)</text>
+                        </g>
+                        <g transform="translate(352,170)">
+                            <rect x="-44" y="-22" width="88" height="44" rx="8" fill="var(--paper-color)" stroke="#f59e0b" stroke-width="1.5"/>
+                            <text y="-2" text-anchor="middle" fill="var(--text-primary)" font-size="13" font-weight="bold">☱ 兑 · 金</text>
+                            <text y="14" text-anchor="middle" fill="var(--text-secondary)" font-size="10">正西 (7)</text>
+                        </g>
+                        <g transform="translate(312,268)">
+                            <rect x="-44" y="-22" width="88" height="44" rx="8" fill="var(--paper-color)" stroke="#f59e0b" stroke-width="1.5"/>
+                            <text y="-2" text-anchor="middle" fill="var(--text-primary)" font-size="13" font-weight="bold">☰ 乾 · 金</text>
+                            <text y="14" text-anchor="middle" fill="var(--text-secondary)" font-size="10">西北 (6)</text>
+                        </g>
+                        <g transform="translate(210,304)">
+                            <rect x="-44" y="-22" width="88" height="44" rx="8" fill="var(--paper-color)" stroke="#3b82f6" stroke-width="1.5"/>
+                            <text y="-2" text-anchor="middle" fill="var(--text-primary)" font-size="13" font-weight="bold">☵ 坎 · 水</text>
+                            <text y="14" text-anchor="middle" fill="var(--text-secondary)" font-size="10">正北 (1)</text>
+                        </g>
+                        <g transform="translate(108,268)">
+                            <rect x="-44" y="-22" width="88" height="44" rx="8" fill="var(--paper-color)" stroke="#d97706" stroke-width="1.5"/>
+                            <text y="-2" text-anchor="middle" fill="var(--text-primary)" font-size="13" font-weight="bold">☶ 艮 · 土</text>
+                            <text y="14" text-anchor="middle" fill="var(--text-secondary)" font-size="10">东北 (8)</text>
+                        </g>
+                        <g transform="translate(68,170)">
+                            <rect x="-44" y="-22" width="88" height="44" rx="8" fill="var(--paper-color)" stroke="#22c55e" stroke-width="1.5"/>
+                            <text y="-2" text-anchor="middle" fill="var(--text-primary)" font-size="13" font-weight="bold">☳ 震 · 木</text>
+                            <text y="14" text-anchor="middle" fill="var(--text-secondary)" font-size="10">正东 (3)</text>
+                        </g>
+                        <g transform="translate(108,72)">
+                            <rect x="-44" y="-22" width="88" height="44" rx="8" fill="var(--paper-color)" stroke="#22c55e" stroke-width="1.5"/>
+                            <text y="-2" text-anchor="middle" fill="var(--text-primary)" font-size="13" font-weight="bold">☴ 巽 · 木</text>
+                            <text y="14" text-anchor="middle" fill="var(--text-secondary)" font-size="10">东南 (4)</text>
+                        </g>
+                    </svg>
+                    <p class="diagram-caption">朱熹《八卦取象歌》：<strong>乾三连 ☰，坤六断 ☷；震仰盂 ☳，艮覆碗 ☶；离中虚 ☲，坎中满 ☵；兑上缺 ☱，巽下断 ☴。</strong></p>
+                </div>
+
                 <p>乾坎艮震为阳四宫，巽离坤兑为阴四宫。</p>
                 <div class="grid-cards auto">
-                    <div class="card"><h4>☰ 乾 (天)</h4><p>金。父、首领、圆、寒、冰、西北。</p></div>
-                    <div class="card"><h4>☷ 坤 (地)</h4><p>土。母、大众、方、柔、顺、西南。</p></div>
-                    <div class="card"><h4>☳ 震 (雷)</h4><p>木。长男、动、怒、惊、正东。</p></div>
-                    <div class="card"><h4>☴ 巽 (风)</h4><p>木。长女、入、利市三倍、东南。</p></div>
-                    <div class="card"><h4>☵ 坎 (水)</h4><p>水。中男、陷、险、智、正北。</p></div>
-                    <div class="card"><h4>☲ 离 (火)</h4><p>火。中女、丽、文明、甲胄、正南。</p></div>
-                    <div class="card"><h4>☶ 艮 (山)</h4><p>土。少男、止、门阙、东北。</p></div>
-                    <div class="card"><h4>☱ 兑 (泽)</h4><p>金。少女、悦、口舌、毁折、正西。</p></div>
+                    <div class="card"><h4>☰ 乾 (天)</h4><p>金。父、首领、圆、寒、冰、西北、高档金属。</p></div>
+                    <div class="card"><h4>☷ 坤 (地)</h4><p>土。母、大众、方、柔、顺、西南、布帛田宅。</p></div>
+                    <div class="card"><h4>☳ 震 (雷)</h4><p>木。长男、动、怒、惊、正东、响声交通工具。</p></div>
+                    <div class="card"><h4>☴ 巽 (风)</h4><p>木。长女、入、利市三倍、东南、消息犹豫。</p></div>
+                    <div class="card"><h4>☵ 坎 (水)</h4><p>水。中男、陷、险、智、正北、暗昧流动酒水。</p></div>
+                    <div class="card"><h4>☲ 离 (火)</h4><p>火。中女、丽、文明、甲胄、正南、电子证件。</p></div>
+                    <div class="card"><h4>☶ 艮 (山)</h4><p>土。少男、止、门阙、东北、阻隔银行仓库。</p></div>
+                    <div class="card"><h4>☱ 兑 (泽)</h4><p>金。少女、悦、口舌、毁折、正西、说唱吃喝。</p></div>
                 </div>
             </article>
 
             <article id="ganzhi" class="wiki-article">
-                <h2>天干地支 (完整版)</h2>
-                
+                <h2>天干地支与十二时辰</h2>
+
                 <h3>1. 十天干</h3>
                 <table>
                     <tr><th>天干</th><th>五行</th><th>方位</th><th>意象</th></tr>
@@ -100,7 +301,8 @@
                 </table>
 
                 <h3>2. 十二地支 (生克冲合核心)</h3>
-                <table>
+                <div class="wiki-visual-box" data-widget="shichen-clock"></div>
+                <table id="ganzhi-shichen-table">
                     <tr><th>地支</th><th>五行</th><th>生肖</th><th>时辰</th><th>冲/合</th></tr>
                     <tr><td>子</td><td>水(阳)</td><td>鼠</td><td>23-01</td><td>冲午 / 合丑</td></tr>
                     <tr><td>丑</td><td>土(阴)</td><td>牛</td><td>01-03</td><td>冲未 / 合子</td></tr>
@@ -116,175 +318,1271 @@
                     <tr><td>亥</td><td>水(阴)</td><td>猪</td><td>21-23</td><td>冲巳 / 合寅</td></tr>
                 </table>
 
-                <h3>3. 地支关系速查</h3>
-                <div class="grid-cards auto">
-                    <div class="card" style="border-top-color: #d9534f;">
-                        <h4>💥 六冲 (冲突/散伙)</h4>
-                        <p>子午冲、丑未冲、寅申冲<br>卯酉冲、辰戌冲、巳亥冲</p>
-                    </div>
-                    <div class="card" style="border-top-color: #5cb85c;">
-                        <h4>🤝 六合 (和谐/绊住)</h4>
-                        <p>子丑合、寅亥合、卯戌合<br>辰酉合、巳申合、午未合</p>
-                    </div>
-                    <div class="card" style="border-top-color: #5bc0de;">
-                        <h4>🔗 三合 (局势/合伙)</h4>
-                        <p>申子辰(水)、亥卯未(木)<br>寅午戌(火)、巳酉丑(金)</p>
+                <!-- 图解3：传统左手十二地支掌诀图 -->
+                <div class="diagram-card">
+                    <div class="diagram-title"><i class="ri-hand-heart-line"></i>图解 3：左手十二地支掌诀图（一掌记住冲、合、三合）</div>
+                    <div class="palm-wrap">
+                        <div class="palm-grid">
+                            <div class="palm-cell palm-si"><strong>巳</strong><span>食指尖</span></div>
+                            <div class="palm-cell palm-si"><strong>午</strong><span>中指尖</span></div>
+                            <div class="palm-cell palm-tu"><strong>未</strong><span>无名指尖</span></div>
+                            <div class="palm-cell palm-jin"><strong>申</strong><span>小指尖</span></div>
+
+                            <div class="palm-cell palm-tu"><strong>辰</strong><span>食指上节</span></div>
+                            <div class="palm-center">
+                                <strong>左手顺时针</strong>
+                                <span>无名指根起「子」</span>
+                                <span>对角线即「六冲」</span>
+                                <span>横向连线即「六合」</span>
+                            </div>
+                            <div class="palm-cell palm-jin"><strong>酉</strong><span>小指上节</span></div>
+
+                            <div class="palm-cell palm-mu"><strong>卯</strong><span>食指中节</span></div>
+                            <div class="palm-cell palm-tu"><strong>戌</strong><span>小指中节</span></div>
+
+                            <div class="palm-cell palm-mu"><strong>寅</strong><span>食指根</span></div>
+                            <div class="palm-cell palm-tu"><strong>丑</strong><span>中指根</span></div>
+                            <div class="palm-cell palm-shui"><strong>子</strong><span>无名指根</span></div>
+                            <div class="palm-cell palm-shui"><strong>亥</strong><span>小指根</span></div>
+                        </div>
+                        <ul class="palm-legend">
+                            <li><strong>对角为冲（六冲）：</strong> 子↔午、丑↔未、寅↔申、卯↔酉、辰↔戌、巳↔亥。</li>
+                            <li><strong>横竖对称（六合）：</strong> 掌中横向/邻位互合：子丑合、寅亥合、卯戌合、辰酉合、巳申合、午未合。</li>
+                            <li><strong>等边三角（三合）：</strong> 掌上隔三位成等边三角形：申子辰（水）、亥卯未（木）、寅午戌（火）、巳酉丑（金）。</li>
+                            <li><strong>四季墓库：</strong> 辰戌丑未占四隅（四个拐角），分别藏水土、火、金、木之库。</li>
+                        </ul>
                     </div>
                 </div>
 
-                <h4>(4) 相刑 (折磨/痛苦)</h4>
-                <ul>
-                    <li><strong>无礼之刑 (子卯)：</strong> 没大没小，色情纠纷，母子不和。</li>
-                    <li><strong>无恩之刑 (寅巳申)：</strong> 恩将仇报，知交反目。</li>
-                    <li><strong>持势之刑 (丑未戌)：</strong> 仗势欺人，同室操戈（都是土）。</li>
-                    <li><strong>自刑 (辰午酉亥)：</strong> 自我纠结，自寻烦恼，自残。</li>
-                </ul>
+                <h3>3. 地支关系速查（动态轮盘图解）</h3>
+                <p>下方五张动态轮盘将十二地支的<strong>六冲、六合、三合、相刑、相害</strong>几何规律逐一拆解；悬停可暂停轮播，点击任意标签可定格细看含义：</p>
+                <div data-widget="dizhi-relations"></div>
+            </article>
 
-                <h4>(5) 相害 (暗算/小人)</h4>
-                <p>子未相害，丑午相害，寅巳相害，卯辰相害，申亥相害，酉戌相害。</p>
+            <article id="najia" class="wiki-article">
+                <h2>京房八宫与纳甲装卦</h2>
+                <p>六十四卦分为八个宫（乾、坎、艮、震、巽、离、坤、兑），每宫领八个卦。<strong>知道一个卦属于哪一宫，就能确定它的五行属性（用来排六亲），并定出世爻与应爻。</strong></p>
+
+                <!-- 图解4：八宫世应演变阶梯图 -->
+                <div class="diagram-card">
+                    <div class="diagram-title"><i class="ri-stairs-line"></i>图解 4：京房八宫世应演变阶梯图（红条为世，蓝条为应）</div>
+                    <div class="palace-ladder">
+                        <div class="ladder-step">
+                            <strong>1. 本宫卦 (六世)</strong>
+                            <div class="ladder-bars">
+                                <div class="l-bar shi"></div><div class="l-bar"></div><div class="l-bar"></div>
+                                <div class="l-bar ying"></div><div class="l-bar"></div><div class="l-bar"></div>
+                            </div>
+                            <span>上下同卦 · 世六应三</span>
+                        </div>
+                        <div class="ladder-step">
+                            <strong>2. 一世卦</strong>
+                            <div class="ladder-bars">
+                                <div class="l-bar"></div><div class="l-bar"></div><div class="l-bar ying"></div>
+                                <div class="l-bar"></div><div class="l-bar"></div><div class="l-bar shi"></div>
+                            </div>
+                            <span>初爻变 · 世一应四</span>
+                        </div>
+                        <div class="ladder-step">
+                            <strong>3. 二世卦</strong>
+                            <div class="ladder-bars">
+                                <div class="l-bar"></div><div class="l-bar ying"></div><div class="l-bar"></div>
+                                <div class="l-bar"></div><div class="l-bar shi"></div><div class="l-bar"></div>
+                            </div>
+                            <span>二爻再变 · 世二应五</span>
+                        </div>
+                        <div class="ladder-step">
+                            <strong>4. 三世卦</strong>
+                            <div class="ladder-bars">
+                                <div class="l-bar ying"></div><div class="l-bar"></div><div class="l-bar"></div>
+                                <div class="l-bar shi"></div><div class="l-bar"></div><div class="l-bar"></div>
+                            </div>
+                            <span>三爻再变 · 世三应六</span>
+                        </div>
+                        <div class="ladder-step">
+                            <strong>5. 四世卦</strong>
+                            <div class="ladder-bars">
+                                <div class="l-bar"></div><div class="l-bar"></div><div class="l-bar shi"></div>
+                                <div class="l-bar"></div><div class="l-bar"></div><div class="l-bar ying"></div>
+                            </div>
+                            <span>四爻再变 · 世四应一</span>
+                        </div>
+                        <div class="ladder-step">
+                            <strong>6. 五世卦</strong>
+                            <div class="ladder-bars">
+                                <div class="l-bar"></div><div class="l-bar shi"></div><div class="l-bar"></div>
+                                <div class="l-bar"></div><div class="l-bar ying"></div><div class="l-bar"></div>
+                            </div>
+                            <span>五爻再变 · 世五应二</span>
+                        </div>
+                        <div class="ladder-step special">
+                            <strong>7. 游魂卦</strong>
+                            <div class="ladder-bars">
+                                <div class="l-bar"></div><div class="l-bar"></div><div class="l-bar shi"></div>
+                                <div class="l-bar"></div><div class="l-bar"></div><div class="l-bar ying"></div>
+                            </div>
+                            <span>四爻变回 · 世四应一</span>
+                        </div>
+                        <div class="ladder-step special">
+                            <strong>8. 归魂卦</strong>
+                            <div class="ladder-bars">
+                                <div class="l-bar ying"></div><div class="l-bar"></div><div class="l-bar"></div>
+                                <div class="l-bar shi"></div><div class="l-bar"></div><div class="l-bar"></div>
+                            </div>
+                            <span>内卦复本 · 世三应六</span>
+                        </div>
+                    </div>
+                    <p class="diagram-caption"><strong>寻世歌诀：</strong>天同二世天变五，地同四世地变初，本宫六世三世异，人同游魂人变归。（上下经卦对应爻相同则依此速查世位）</p>
+                </div>
+
+                <h3>八卦纳甲地支全表（装卦核心）</h3>
+                <p>阳卦顺行隔位（子寅辰、午申戌），阴卦逆行隔位（未巳卯、丑亥酉）。每卦内卦（初二三爻）与外卦（四五上爻）装入的地支固定如下：</p>
+                <div class="table-wrap">
+                    <table class="compact-table">
+                        <tr><th>八经卦</th><th>属宫五行</th><th>内卦（初 → 二 → 三爻）</th><th>外卦（四 → 五 → 上爻）</th><th>阴阳顺逆</th></tr>
+                        <tr><td>☰ 乾</td><td class="wx-金">金</td><td>甲子 · 甲寅 · 甲辰</td><td>壬午 · 壬申 · 壬戌</td><td>阳顺</td></tr>
+                        <tr><td>☵ 坎</td><td class="wx-水">水</td><td>戊寅 · 戊辰 · 戊午</td><td>戊申 · 戊戌 · 戊子</td><td>阳顺</td></tr>
+                        <tr><td>☶ 艮</td><td class="wx-土">土</td><td>丙辰 · 丙午 · 丙申</td><td>丙戌 · 丙子 · 丙寅</td><td>阳顺</td></tr>
+                        <tr><td>☳ 震</td><td class="wx-木">木</td><td>庚子 · 庚寅 · 庚辰</td><td>庚午 · 庚申 · 庚戌</td><td>阳顺</td></tr>
+                        <tr><td>☴ 巽</td><td class="wx-木">木</td><td>辛丑 · 辛亥 · 辛酉</td><td>辛未 · 辛巳 · 辛卯</td><td>阴逆</td></tr>
+                        <tr><td>☲ 离</td><td class="wx-火">火</td><td>己卯 · 己丑 · 己亥</td><td>己酉 · 己未 · 己巳</td><td>阴逆</td></tr>
+                        <tr><td>☷ 坤</td><td class="wx-土">土</td><td>乙未 · 乙巳 · 乙卯</td><td>癸丑 · 癸亥 · 癸酉</td><td>阴逆</td></tr>
+                        <tr><td>☱ 兑</td><td class="wx-金">金</td><td>丁巳 · 丁卯 · 丁丑</td><td>丁亥 · 丁酉 · 丁未</td><td>阴逆</td></tr>
+                    </table>
+                </div>
             </article>
 
             <article id="shiying" class="wiki-article">
-                <h2>世应与爻位</h2>
+                <h2>世应与爻位取象</h2>
                 <h3>1. 世应</h3>
-                <p><strong>世爻：</strong> 自己、我方、核心。世爻旺衰决定自身能力。<br>
-                <strong>应爻：</strong> 对方、他方、环境。应爻生世吉，应爻克世凶。</p>
-                
-                <h3>2. 爻位取象</h3>
+                <p><strong>世爻：</strong> 自己、我方、核心。世爻旺衰决定自身能力与底气。<br>
+                <strong>应爻：</strong> 对方、他方、环境、合作方、目标。应爻生世合世吉，应爻克世冲世凶。世应相隔二位，代表“主客博弈”的场域。</p>
+
+                <!-- 图解5：六爻爻位空间分层 SVG -->
+                <div class="diagram-card">
+                    <div class="diagram-title"><i class="ri-stack-line"></i>图解 5：六爻三才、内外卦与空间分层示意</div>
+                    <svg class="diagram-svg" viewBox="0 0 560 270" aria-label="六爻爻位分层图">
+                        <!-- 外卦括号框 -->
+                        <rect x="20" y="18" width="110" height="114" rx="8" fill="none" stroke="var(--accent-color)" stroke-width="1.5" stroke-dasharray="4 3"/>
+                        <text x="75" y="68" text-anchor="middle" fill="var(--accent-color)" font-size="13" font-weight="bold">外卦 (上卦)</text>
+                        <text x="75" y="88" text-anchor="middle" fill="var(--text-secondary)" font-size="11">外地 · 对方 · 未来</text>
+                        <!-- 内卦括号框 -->
+                        <rect x="20" y="140" width="110" height="114" rx="8" fill="none" stroke="var(--text-secondary)" stroke-width="1.5" stroke-dasharray="4 3"/>
+                        <text x="75" y="190" text-anchor="middle" fill="var(--text-primary)" font-size="13" font-weight="bold">内卦 (下卦)</text>
+                        <text x="75" y="210" text-anchor="middle" fill="var(--text-secondary)" font-size="11">本地 · 我方 · 过去</text>
+                        <!-- 六条爻阶梯 -->
+                        <g transform="translate(150, 22)">
+                            <rect x="0" y="0" width="290" height="32" rx="6" fill="var(--paper-color)" stroke="var(--border-color)"/>
+                            <text x="16" y="21" fill="var(--accent-color)" font-size="12" font-weight="bold">上爻 (天位)</text>
+                            <text x="110" y="21" fill="var(--text-primary)" font-size="12">头面 · 宗庙 · 屋顶 · 边境 · 退位</text>
+                        </g>
+                        <g transform="translate(150, 60)">
+                            <rect x="0" y="0" width="290" height="32" rx="6" fill="var(--paper-color)" stroke="var(--accent-color)" stroke-width="1.5"/>
+                            <text x="16" y="21" fill="var(--accent-color)" font-size="12" font-weight="bold">五爻 (君位)</text>
+                            <text x="110" y="21" fill="var(--text-primary)" font-size="12">五官 · 领导 · 道路 · 尊贵之位</text>
+                        </g>
+                        <g transform="translate(150, 98)">
+                            <rect x="0" y="0" width="290" height="32" rx="6" fill="var(--paper-color)" stroke="var(--border-color)"/>
+                            <text x="16" y="21" fill="var(--text-primary)" font-size="12" font-weight="bold">四爻 (人位)</text>
+                            <text x="110" y="21" fill="var(--text-primary)" font-size="12">胸背 · 母亲 · 大门 · 近臣佐官</text>
+                        </g>
+                        <g transform="translate(150, 142)">
+                            <rect x="0" y="0" width="290" height="32" rx="6" fill="var(--paper-color)" stroke="var(--border-color)"/>
+                            <text x="16" y="21" fill="var(--text-primary)" font-size="12" font-weight="bold">三爻 (人位)</text>
+                            <text x="110" y="21" fill="var(--text-primary)" font-size="12">腰腹 · 兄弟 · 卧室床榻 · 门户</text>
+                        </g>
+                        <g transform="translate(150, 180)">
+                            <rect x="0" y="0" width="290" height="32" rx="6" fill="var(--paper-color)" stroke="var(--border-color)"/>
+                            <text x="16" y="21" fill="var(--text-primary)" font-size="12" font-weight="bold">二爻 (宅位)</text>
+                            <text x="110" y="21" fill="var(--text-primary)" font-size="12">腿膝 · 妻子 · 家宅厨房 · 自身</text>
+                        </g>
+                        <g transform="translate(150, 218)">
+                            <rect x="0" y="0" width="290" height="32" rx="6" fill="var(--paper-color)" stroke="var(--border-color)"/>
+                            <text x="16" y="21" fill="var(--text-primary)" font-size="12" font-weight="bold">初爻 (地位)</text>
+                            <text x="110" y="21" fill="var(--text-primary)" font-size="12">足踝 · 子孙 · 地基井水 · 下属</text>
+                        </g>
+                        <!-- 右侧三才标注 -->
+                        <text x="458" y="58" fill="var(--text-secondary)" font-size="12" font-weight="bold">【天】五上爻</text>
+                        <text x="458" y="138" fill="var(--text-secondary)" font-size="12" font-weight="bold">【人】三四爻</text>
+                        <text x="458" y="216" fill="var(--text-secondary)" font-size="12" font-weight="bold">【地】初二爻</text>
+                    </svg>
+                </div>
+
+                <h3>2. 爻位取象速查表</h3>
                 <table>
                     <tr><th>爻位</th><th>人体</th><th>家庭</th><th>社会/地理</th></tr>
                     <tr><td>上爻</td><td>头、发</td><td>祖宗</td><td>天、屋顶、边境、退休</td></tr>
                     <tr><td>五爻</td><td>五官、胸</td><td>父亲</td><td>君王、领导、道路、首都</td></tr>
-                    <tr><td>四爻</td><td>胸、背</td><td>母亲</td><td>佐官、大门、厕所</td></tr>
-                    <tr><td>三爻</td><td>腹、腰</td><td>兄弟</td><td>床、卧室、内门</td></tr>
-                    <tr><td>二爻</td><td>腿、膝</td><td>妻子</td><td>宅、厨房、院子</td></tr>
+                    <tr><td>四爻</td><td>胸、背</td><td>母亲</td><td>佐官、大门、厕所、公关</td></tr>
+                    <tr><td>三爻</td><td>腹、腰</td><td>兄弟</td><td>床、卧室、内门、中间商</td></tr>
+                    <tr><td>二爻</td><td>腿、膝</td><td>妻子</td><td>宅、厨房、院子、基层岗</td></tr>
                     <tr><td>初爻</td><td>足</td><td>子孙</td><td>地基、井、百姓、下属</td></tr>
                 </table>
             </article>
 
             <article id="liuqin" class="wiki-article">
-                <h2>六亲取用</h2>
-                <p>生我父母，我生子孙，克我官鬼，我克妻财，同我兄弟。</p>
+                <h2>六亲取用与用神原则</h2>
+                <p>以本卦所归属<strong>卦宫的五行</strong>为“我”，与其他各爻地支的五行比对，生出五种社会与伦理关系：<strong>生我父母，我生子孙，克我官鬼，我克妻财，同我兄弟。</strong></p>
+
+                <!-- 图解6：六亲生克星图 SVG -->
+                <div class="diagram-card">
+                    <div class="diagram-title"><i class="ri-mind-map"></i>图解 6：以「我（卦宫五行）」为中心的六亲生克星图</div>
+                    <svg class="diagram-svg" viewBox="0 0 460 300" aria-label="六亲生克图">
+                        <defs>
+                            <marker id="lq-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                                <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--accent-color)"/>
+                            </marker>
+                            <marker id="lq-arrow-dark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                                <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--text-secondary)"/>
+                            </marker>
+                        </defs>
+                        <!-- 连线 -->
+                        <line class="anim-flow-line" x1="230" y1="70" x2="230" y2="116" stroke="var(--accent-color)" stroke-width="2" marker-end="url(#lq-arrow)"/>
+                        <text x="242" y="96" fill="var(--accent-color)" font-size="11" font-weight="bold">生我</text>
+
+                        <line class="anim-flow-line" x1="230" y1="184" x2="230" y2="230" stroke="var(--accent-color)" stroke-width="2" marker-end="url(#lq-arrow)"/>
+                        <text x="242" y="212" fill="var(--accent-color)" font-size="11" font-weight="bold">我生</text>
+
+                        <line class="anim-flow-line" x1="120" y1="150" x2="178" y2="150" stroke="var(--text-secondary)" stroke-width="2" marker-end="url(#lq-arrow-dark)"/>
+                        <text x="148" y="140" text-anchor="middle" fill="var(--text-secondary)" font-size="11" font-weight="bold">克我</text>
+
+                        <line class="anim-flow-line" x1="282" y1="150" x2="340" y2="150" stroke="var(--text-secondary)" stroke-width="2" marker-end="url(#lq-arrow-dark)"/>
+                        <text x="312" y="140" text-anchor="middle" fill="var(--text-secondary)" font-size="11" font-weight="bold">我克</text>
+
+                        <!-- 中心我 -->
+                        <circle cx="230" cy="150" r="36" fill="var(--highlight-bg)" stroke="var(--accent-color)" stroke-width="2.2"/>
+                        <text x="230" y="146" text-anchor="middle" fill="var(--accent-color)" font-size="14" font-weight="bold">我 (卦宫)</text>
+                        <text x="230" y="164" text-anchor="middle" fill="var(--text-secondary)" font-size="11">同我＝兄弟</text>
+
+                        <!-- 四方六亲 -->
+                        <g transform="translate(230,42)">
+                            <rect x="-56" y="-22" width="112" height="44" rx="8" fill="var(--paper-color)" stroke="var(--border-color)"/>
+                            <text y="-2" text-anchor="middle" fill="var(--text-primary)" font-size="13" font-weight="bold">父母爻</text>
+                            <text y="14" text-anchor="middle" fill="var(--text-secondary)" font-size="10">长辈 · 文书 · 房车</text>
+                        </g>
+                        <g transform="translate(230,258)">
+                            <rect x="-56" y="-22" width="112" height="44" rx="8" fill="var(--paper-color)" stroke="var(--border-color)"/>
+                            <text y="-2" text-anchor="middle" fill="var(--text-primary)" font-size="13" font-weight="bold">子孙爻</text>
+                            <text y="14" text-anchor="middle" fill="var(--text-secondary)" font-size="10">财源 · 医药 · 福神</text>
+                        </g>
+                        <g transform="translate(68,150)">
+                            <rect x="-56" y="-22" width="112" height="44" rx="8" fill="var(--paper-color)" stroke="var(--border-color)"/>
+                            <text y="-2" text-anchor="middle" fill="var(--text-primary)" font-size="13" font-weight="bold">官鬼爻</text>
+                            <text y="14" text-anchor="middle" fill="var(--text-secondary)" font-size="10">功名 · 丈夫 · 病灾</text>
+                        </g>
+                        <g transform="translate(392,150)">
+                            <rect x="-56" y="-22" width="112" height="44" rx="8" fill="var(--paper-color)" stroke="var(--border-color)"/>
+                            <text y="-2" text-anchor="middle" fill="var(--text-primary)" font-size="13" font-weight="bold">妻财爻</text>
+                            <text y="14" text-anchor="middle" fill="var(--text-secondary)" font-size="10">钱财 · 妻子 · 饮食</text>
+                        </g>
+                    </svg>
+                </div>
+
                 <div class="grid-cards auto">
-                    <div class="card"><h4>父母爻</h4><p>长辈、老师、房产、车辆、合同、雨具、辛苦操劳。</p></div>
-                    <div class="card"><h4>官鬼爻</h4><p>丈夫、工作、职位、疾病、盗贼、灾祸、官方。</p></div>
-                    <div class="card"><h4>妻财爻</h4><p>妻子、女友、钱财、下属、饮食、血液。</p></div>
-                    <div class="card"><h4>子孙爻</h4><p>孩子、宠物、医生、药物、快乐、无忧、警察、和尚。</p></div>
+                    <div class="card"><h4>父母爻</h4><p>长辈、老师、房产、车辆、合同、雨具、辛苦操劳、消息书信。</p></div>
+                    <div class="card"><h4>官鬼爻</h4><p>丈夫、工作、职位、疾病、盗贼、灾祸、官方、考核压力。</p></div>
+                    <div class="card"><h4>妻财爻</h4><p>妻子、女友、钱财、下属、饮食、血液、物价利润。</p></div>
+                    <div class="card"><h4>子孙爻</h4><p>孩子、宠物、医生、药物、快乐、无忧、警察、客户财源。</p></div>
                     <div class="card"><h4>兄弟爻</h4><p>兄弟、朋友、同事、竞争者、破财之神、阻力、风云。</p></div>
+                </div>
+
+                <div class="highlight-box">
+                    <strong>取用神核心原则（《增删卜易》）：</strong><br>
+                    • <strong>用神两现：</strong> 舍静取动、舍远取近（优先选持世、持应或发动之爻）。<br>
+                    • <strong>用神不上卦（伏藏）：</strong> 从本宫首卦（八纯卦）对应爻位借用伏神，看其是否得日月生扶及飞神生克。<br>
+                    • <strong>切忌硬套：</strong> 同一六亲因所问之事不同，吉凶属性完全翻转（如测升官喜官鬼旺，测治病却怕官鬼旺）。
                 </div>
             </article>
 
             <article id="liushen" class="wiki-article">
-                <h2>六神神煞</h2>
-                
+                <h2>六神心法与常用神煞</h2>
+                <p>六神不直接决定吉凶（吉凶由五行生克决定），但六神决定<strong>事情的画面感、性质、人物心理与细节特征</strong>。</p>
+
+                <!-- 图解：六神六维人格方位星图 SVG -->
+                <div class="diagram-card">
+                    <div class="diagram-title"><i class="ri-psychotherapy-line"></i>图解：六神六维心理侧写方位星图</div>
+                    <svg class="diagram-svg" viewBox="0 0 460 280" aria-label="六神六维心理星图">
+                        <polygon points="230,36 334,88 334,192 230,244 126,192 126,88" fill="none" stroke="var(--border-color)" stroke-width="1.4"/>
+                        <polygon class="anim-kong-pulse" points="230,68 302,104 302,176 230,212 158,176 158,104" fill="var(--highlight-bg)" stroke="var(--accent-color)" stroke-width="1.3" stroke-dasharray="4 3"/>
+                        <line x1="230" y1="36" x2="230" y2="244" stroke="var(--border-color)" stroke-width="1"/>
+                        <line x1="126" y1="88" x2="334" y2="192" stroke="var(--border-color)" stroke-width="1"/>
+                        <line x1="334" y1="88" x2="126" y2="192" stroke="var(--border-color)" stroke-width="1"/>
+                        <circle cx="230" cy="140" r="28" fill="var(--paper-color)" stroke="var(--accent-color)" stroke-width="1.6"/>
+                        <text x="230" y="137" text-anchor="middle" fill="var(--accent-color)" font-size="12" font-weight="bold">六神</text>
+                        <text x="230" y="152" text-anchor="middle" fill="var(--text-secondary)" font-size="10">心性侧写</text>
+                        <!-- 6顶点 -->
+                        <text x="230" y="24" text-anchor="middle" fill="#dc2626" font-size="12" font-weight="bold">朱雀 (火) · 口舌文书/急躁</text>
+                        <text x="348" y="88" text-anchor="start" fill="#a16207" font-size="12" font-weight="bold">勾陈 (土) · 固执拖延</text>
+                        <text x="348" y="198" text-anchor="start" fill="#9333ea" font-size="12" font-weight="bold">螣蛇 (土) · 纠缠多疑</text>
+                        <text x="230" y="264" text-anchor="middle" fill="#2563eb" font-size="12" font-weight="bold">玄武 (水) · 暗昧城府/秘密</text>
+                        <text x="112" y="198" text-anchor="end" fill="var(--text-primary)" font-size="12" font-weight="bold">白虎 (金) · 刚猛血光</text>
+                        <text x="112" y="88" text-anchor="end" fill="#16a34a" font-size="12" font-weight="bold">青龙 (木) · 吉庆体面</text>
+                    </svg>
+                    <p class="diagram-caption">六神从初爻到上爻依次顺排（如青龙在初爻、朱雀在二爻……），配在用神与世爻上，即成当事人的真实心相。</p>
+                </div>
+
                 <h3>1. 青龙 (木)</h3>
-                <p>主喜庆、生育、结婚。在人品上主正直、高雅、完美主义。若衰败则主酒色过度、固执。</p>
-                
+                <p>主喜庆、生育、结婚、正财、高雅。在人品上主正直、体面、完美主义。若衰败则主酒色过度、死要面子。</p>
                 <h3>2. 朱雀 (火)</h3>
-                <p>主口舌、争吵、官司、文书、消息。在人品上主急躁、爱说话、能言善辩。实战中也代表电器、发烧、炎症。</p>
-                
+                <p>主口舌、争吵、官司、文书、消息。在人品上主急躁、爱说话、能言善辩。实战中也代表电器、发烧、炎症、信息传播。</p>
                 <h3>3. 勾陈 (土)</h3>
-                <p>主田土、房产、牢狱、跌打损伤。在人品上主老实、稳重、但也主反应慢、愚笨、心里藏事。<strong>“勾陈主慢”</strong>，测事往往拖延。</p>
-                
+                <p>主田土、房产、牢狱、老熟人、跌打损伤。在人品上主老实、稳重，但也主反应慢、固执、心里藏事。<strong>“勾陈主慢”</strong>，测事往往拖延。</p>
                 <h3>4. 螣蛇 (土)</h3>
-                <p>主虚惊、怪异、梦境、神鬼。在人品上主狡猾、多疑、神经质、缺乏安全感。<strong>“龙蛇主纠缠”</strong>，测感情遇到螣蛇，往往是烂桃花、死缠烂打。</p>
-                
+                <p>主虚惊、怪异、梦境、绳索纠缠。在人品上主狡猾、多疑、神经质、缺乏安全感。<strong>“龙蛇主纠缠”</strong>，测感情遇螣蛇，多为死缠烂打或心里别扭。</p>
                 <h3>5. 白虎 (金)</h3>
-                <p>主血光、丧事、疾病、手术、车祸。在人品上主威猛、脾气暴躁、行动力强。女测男临白虎，对方可能是军警或大男子主义。</p>
-                
+                <p>主血光、丧事、疾病、手术、车祸、严厉。在人品上主威猛、脾气暴躁、行动力极强。女测男临白虎，对方可能是军警、医生或强势性格。</p>
                 <h3>6. 玄武 (水)</h3>
-                <p>主盗贼、阴私、欺骗、暧昧、色情。在人品上主聪明但心术不正、贪欲重。测感情主地下情、难以启齿的关系。</p>
+                <p>主盗贼、阴私、欺骗、暧昧、色情、暗中运作。在人品上主聪明但城府深、贪欲重。测感情主地下情、隐瞒、难以启齿之事。</p>
+
+                <h3>日干起六神口诀与对照表</h3>
+                <p>口诀：<strong>“甲乙起青龙，丙丁起朱雀，戊日起勾陈，己日起螣蛇，庚辛起白虎，壬癸起玄武。”</strong> 从初爻由下往上顺排。</p>
+                <div class="table-wrap">
+                    <table class="compact-table">
+                        <tr><th>日干</th><th>初爻</th><th>二爻</th><th>三爻</th><th>四爻</th><th>五爻</th><th>上爻</th></tr>
+                        <tr><td>甲 / 乙日</td><td>青龙</td><td>朱雀</td><td>勾陈</td><td>螣蛇</td><td>白虎</td><td>玄武</td></tr>
+                        <tr><td>丙 / 丁日</td><td>朱雀</td><td>勾陈</td><td>螣蛇</td><td>白虎</td><td>玄武</td><td>青龙</td></tr>
+                        <tr><td>戊 日</td><td>勾陈</td><td>螣蛇</td><td>白虎</td><td>玄武</td><td>青龙</td><td>朱雀</td></tr>
+                        <tr><td>己 日</td><td>螣蛇</td><td>白虎</td><td>玄武</td><td>青龙</td><td>朱雀</td><td>勾陈</td></tr>
+                        <tr><td>庚 / 辛日</td><td>白虎</td><td>玄武</td><td>青龙</td><td>朱雀</td><td>勾陈</td><td>螣蛇</td></tr>
+                        <tr><td>壬 / 癸日</td><td>玄武</td><td>青龙</td><td>朱雀</td><td>勾陈</td><td>螣蛇</td><td>白虎</td></tr>
+                    </table>
+                </div>
+
+                <h3>常用辅助神煞速查（以日干或日支起）</h3>
+                <ul>
+                    <li><strong>天乙贵人：</strong> 逢凶化吉、得人帮扶。口诀：甲戊并牛羊，乙己鼠猴乡，丙丁猪鸡位，壬癸兔蛇藏，庚辛逢虎马，此是贵人方。</li>
+                    <li><strong>驿马：</strong> 主出行、调动、奔波、快递。申子辰马在寅，寅午戌马在申，亥卯未马在巳，巳酉丑马在亥。</li>
+                    <li><strong>桃花（咸池）：</strong> 主感情、魅力、异性缘、风流。申子辰见酉，寅午戌见卯，亥卯未见子，巳酉丑见午。</li>
+                    <li><strong>禄神：</strong> 主俸禄、工作、身体根基。甲禄在寅，乙禄在卯，丙戊禄在巳，丁己禄在午，庚禄在申，辛禄在酉，壬禄在亥，癸禄在子。</li>
+                    <li><strong>羊刃：</strong> 过旺反伤、手术、争斗。甲刃在卯，丙戊刃在午，庚刃在酉，壬刃在子（一般论阳干）。</li>
+                </ul>
             </article>
-            
-            <!-- ================= 第二卷：神机篇 ================= -->
+
+            <!-- ================= 第二卷：断卦心法 ================= -->
+            <article id="yueri" class="wiki-article">
+                <h2>月建日辰与生克权限</h2>
+                <p>《卜筮正宗》云：<strong>“月建如天时提纲，日辰如六爻主宰。”</strong> 卦中所有爻的强弱生死，最终都要放到月建、日辰的坐标系里来称重。</p>
+
+                <!-- 图解7：生克权限四层金字塔 -->
+                <div class="diagram-card">
+                    <div class="diagram-title"><i class="ri-bar-chart-grouped-line"></i>图解 7：六爻生克权限四层金字塔（上级管下级，下级不犯上）</div>
+                    <div class="pyramid-levels">
+                        <div class="pyramid-tier tier-1">
+                            <strong>第一层：月建 &amp; 日辰（最高主宰）</strong>
+                            <span>可生克冲合卦中一切动爻、静爻、变爻与伏神；自身不受卦中任何爻克制</span>
+                        </div>
+                        <div class="pyramid-tier tier-2">
+                            <strong>第二层：变爻（直接管辖本位动爻）</strong>
+                            <span>专对自己的动爻产生“回头生、回头克、化进、化退、化破、化绝”；通常不跨爻生克他人</span>
+                        </div>
+                        <div class="pyramid-tier tier-3">
+                            <strong>第三层：动爻（主动出击层）</strong>
+                            <span>可生、克、冲、合卦中的静爻，也可与其他动爻相互生克或结成三合局</span>
+                        </div>
+                        <div class="pyramid-tier tier-4">
+                            <strong>第四层：静爻（被动承受层）</strong>
+                            <span>不能主动去克动爻，只能受日月、动爻影响；仅在“旺相被日冲”转化为暗动后才具行动力</span>
+                        </div>
+                    </div>
+                </div>
+
+                <ul>
+                    <li><strong>月建司权（管一个月）：</strong> 主管当月气候与大环境。爻临月建为旺，得月生扶为相，被月相冲为<strong>月破</strong>（如寅月申爻破，破则无力，出月或逢合可解）。</li>
+                    <li><strong>日辰主宰（管当下与长久）：</strong> 衰爻得日生扶则起死回生；旺爻逢日冲为<strong>暗动</strong>（暗中行动），休囚静爻逢日冲为<strong>日破</strong>（彻底散架）。</li>
+                    <li><strong>日月如一：</strong> 月生而日克，或日生而月克，称为“平相”，吉凶需看动爻来定。</li>
+                </ul>
+            </article>
+
+            <article id="wangshuai" class="wiki-article">
+                <h2>旺衰量化判定天平</h2>
+                <p>初学者最头疼“这个爻在月建克、但日辰生，到底算旺还是算衰？”——下面这套<strong>六档量化天平</strong>，帮你一眼给任何爻称出真实斤两：</p>
+
+                <div class="diagram-card">
+                    <div class="diagram-title"><i class="ri-scales-3-line"></i>图解：六爻旺衰六档量化天平（含太岁救破铁则）</div>
+                    <div class="balance-scale">
+                        <div class="balance-tier high">
+                            <strong>① 极旺 / 旺相</strong>
+                            <span>月日双扶、临太岁或日建，或一旺相兼化回头生/进神，能量拉满，逢克难伤。</span>
+                        </div>
+                        <div class="balance-tier mid">
+                            <strong>② 平相（月克日生 / 月生日克）</strong>
+                            <span>月日一帮一打架时，看“年建太岁”与“动变”偏向哪一方（动爻连生则旺，回头克则衰）。</span>
+                        </div>
+                        <div class="balance-tier low">
+                            <strong>③ 休囚 / 真空真破</strong>
+                            <span>月克日克又无动爻生扶，或休囚兼旬空月破；注意：<strong>若临太岁（年建）或得日动连生，仅是“暂破”，绝非真空！</strong></span>
+                        </div>
+                    </div>
+                    <p class="diagram-caption"><strong>实战铁律：</strong> 太岁救破 ＞ 日动连生 ＞ 暂时月破。切勿一见“月破+旬空”就草率断死，务必先核对年建太岁与动变生链！</p>
+                </div>
+            </article>
+
             <article id="shenxing" class="wiki-article">
                 <h2>五神角色 (元忌仇闲)</h2>
+                <p>定好“用神”后，卦中其余诸爻并非一盘散沙，而是围绕用神自动站队为四大角色：</p>
+
+                <!-- 图解8：五神能量攻防关系图 SVG -->
+                <div class="diagram-card">
+                    <div class="diagram-title"><i class="ri-shield-flash-line"></i>图解 8：元神 · 用神 · 忌神 · 仇神能量攻防流向图</div>
+                    <svg class="diagram-svg" viewBox="0 0 540 240" aria-label="五神攻防图">
+                        <defs>
+                            <marker id="ws-good" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                                <path d="M 0 1 L 10 5 L 0 9 z" fill="#16a34a"/>
+                            </marker>
+                            <marker id="ws-bad" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                                <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/>
+                            </marker>
+                        </defs>
+                        <!-- 仇神 -> 克元神 -->
+                        <line class="anim-flow-line" x1="110" y1="68" x2="110" y2="152" stroke="#dc2626" stroke-width="2" marker-end="url(#ws-bad)"/>
+                        <text x="98" y="114" text-anchor="end" fill="#dc2626" font-size="11" font-weight="bold">克</text>
+                        <!-- 仇神 -> 生忌神 -->
+                        <line class="anim-flow-line" x1="168" y1="45" x2="364" y2="45" stroke="#16a34a" stroke-width="2" marker-end="url(#ws-good)"/>
+                        <text x="266" y="37" text-anchor="middle" fill="#16a34a" font-size="11" font-weight="bold">生助敌人</text>
+                        <!-- 忌神 -> 克用神 -->
+                        <line class="anim-flow-line" x1="395" y1="70" x2="296" y2="148" stroke="#dc2626" stroke-width="2.2" marker-end="url(#ws-bad)"/>
+                        <text x="358" y="120" fill="#dc2626" font-size="11" font-weight="bold">克害</text>
+                        <!-- 元神 -> 生用神 -->
+                        <line class="anim-flow-line" x1="168" y1="184" x2="220" y2="184" stroke="#16a34a" stroke-width="2.2" marker-end="url(#ws-good)"/>
+                        <text x="194" y="175" text-anchor="middle" fill="#16a34a" font-size="11" font-weight="bold">生扶</text>
+                        <!-- 闲神提示 -->
+                        <text x="452" y="186" text-anchor="middle" fill="var(--text-secondary)" font-size="11">闲神（观望）</text>
+                        <text x="452" y="203" text-anchor="middle" fill="var(--text-tertiary)" font-size="10">若能通关则化敌为友</text>
+
+                        <!-- 节点 -->
+                        <g transform="translate(110,45)">
+                            <rect x="-56" y="-22" width="112" height="44" rx="8" fill="var(--paper-color)" stroke="#dc2626" stroke-width="1.5"/>
+                            <text y="-2" text-anchor="middle" fill="var(--text-primary)" font-size="13" font-weight="bold">仇神 (帮凶)</text>
+                            <text y="14" text-anchor="middle" fill="var(--text-secondary)" font-size="10">克元神 · 生忌神</text>
+                        </g>
+                        <g transform="translate(422,45)">
+                            <rect x="-56" y="-22" width="112" height="44" rx="8" fill="var(--paper-color)" stroke="#dc2626" stroke-width="1.8"/>
+                            <text y="-2" text-anchor="middle" fill="var(--text-primary)" font-size="13" font-weight="bold">忌神 (敌人)</text>
+                            <text y="14" text-anchor="middle" fill="var(--text-secondary)" font-size="10">克制用神者</text>
+                        </g>
+                        <g transform="translate(110,184)">
+                            <rect x="-56" y="-22" width="112" height="44" rx="8" fill="var(--paper-color)" stroke="#16a34a" stroke-width="1.8"/>
+                            <text y="-2" text-anchor="middle" fill="var(--text-primary)" font-size="13" font-weight="bold">元神 (靠山)</text>
+                            <text y="14" text-anchor="middle" fill="var(--text-secondary)" font-size="10">生助用神者</text>
+                        </g>
+                        <g transform="translate(278,184)">
+                            <rect x="-56" y="-24" width="112" height="48" rx="10" fill="var(--highlight-bg)" stroke="var(--accent-color)" stroke-width="2.2"/>
+                            <text y="-2" text-anchor="middle" fill="var(--accent-color)" font-size="14" font-weight="bold">用神 (核心)</text>
+                            <text y="15" text-anchor="middle" fill="var(--text-secondary)" font-size="10">所测之事本身</text>
+                        </g>
+                    </svg>
+                    <p class="diagram-caption"><strong>贪生忘克（通关原理）：</strong> 当忌神发动欲克用神时，若卦中恰好有另一动爻能将两者串联（忌神生某爻 → 某爻生用神），忌神便会“贪生忘克”，凶化为吉！</p>
+                </div>
+
                 <ul>
-                    <li><strong>元神：</strong> 生用神者。是靠山，根基。元神旺，事久远。</li>
-                    <li><strong>忌神：</strong> 克用神者。是敌人，阻力。忌神动，事难成。</li>
-                    <li><strong>仇神：</strong> 克元神者。是帮凶，它克制你的救星（元神），生助你的敌人（忌神）。</li>
-                    <li><strong>闲神：</strong> 也就是不相干的爻。但若发动，也会产生生克。</li>
+                    <li><strong>元神：</strong> 生用神者。是靠山，根基。元神旺且动，事持久且有后劲。</li>
+                    <li><strong>忌神：</strong> 克用神者。是敌人，阻力。忌神动，事多阻隔难成（除非日冲月破或化回头克）。</li>
+                    <li><strong>仇神：</strong> 克元神、生忌神者，相当于反派的“补给线”。</li>
+                    <li><strong>闲神：</strong> 既不直接生用神，也不直接克用神之爻；但若发动通关，往往能决定最终成败。</li>
                 </ul>
             </article>
 
             <article id="changsheng" class="wiki-article">
                 <h2>长生十二宫</h2>
-                <p><strong>绝不是只看生旺墓绝。</strong></p>
+                <p><strong>绝不是只看生旺墓绝。</strong> 十二宫把万物从酝酿、出生、鼎盛到衰老、埋葬的生命周期刻画得淋漓尽致，实战中既看能量高低，更取其象义。</p>
+
+                <!-- 图解：长生十二宫能量波浪曲线 SVG (带沿路径流动光点) -->
+                <div class="diagram-card">
+                    <div class="diagram-title"><i class="ri-pulse-line"></i>图解：长生十二宫生命周期能量波浪曲线（动态光球演进）</div>
+                    <svg class="diagram-svg" viewBox="0 0 600 200" aria-label="长生十二宫能量波浪图">
+                        <line x1="25" y1="120" x2="575" y2="120" stroke="var(--border-color)" stroke-width="1" stroke-dasharray="4 3"/>
+                        <text x="580" y="124" fill="var(--text-tertiary)" font-size="10">平线</text>
+                        <path id="cs-wave-path" class="anim-wave-glow" d="M 30 140 C 80 120, 120 88, 175 64 C 225 42, 265 28, 305 28 C 350 28, 395 85, 445 145 C 485 178, 535 175, 570 158" fill="none" stroke="var(--accent-color)" stroke-width="2.6" stroke-linecap="round"/>
+                        <circle r="6" fill="#fbbf24" stroke="var(--accent-color)" stroke-width="2">
+                            <animateMotion dur="6.5s" repeatCount="indefinite">
+                                <mpath href="#cs-wave-path"/>
+                            </animateMotion>
+                        </circle>
+                        <!-- 关键阶段标注 -->
+                        <g font-size="10.5" text-anchor="middle" fill="var(--text-primary)">
+                            <text x="45" y="162">胎 · 养</text>
+                            <text x="115" y="100" fill="#16a34a" font-weight="bold">长生</text>
+                            <text x="172" y="54">沐浴</text>
+                            <text x="235" y="34">冠带 · 临官</text>
+                            <text x="305" y="18" fill="var(--accent-color)" font-weight="bold">帝旺 (巅峰)</text>
+                            <text x="380" y="72">衰 · 病</text>
+                            <text x="445" y="165">死 · 墓</text>
+                            <text x="545" y="180" fill="#dc2626" font-weight="bold">绝 (谷底)</text>
+                        </g>
+                    </svg>
+                    <p class="diagram-caption">气机如浪潮起伏：自<strong>胎养</strong>萌芽，经<strong>长生、临官</strong>攀至<strong>帝旺</strong>巅峰，再入<strong>衰病死墓绝</strong>而物极必反。</p>
+                </div>
                 <ul>
-                    <li><strong>长生：</strong> 新的开始，源源不断。</li>
-                    <li><strong>沐浴：</strong> 败地，桃花，裸体，不正当关系。</li>
-                    <li><strong>冠带：</strong> 成长，穿衣打扮。</li>
-                    <li><strong>临官：</strong> 身体强壮，做官，吃皇粮。</li>
+                    <li><strong>长生：</strong> 新的开始，源源不断，有人资助。</li>
+                    <li><strong>沐浴：</strong> 败地，桃花，裸体，不正当关系，缺乏经验。</li>
+                    <li><strong>冠带：</strong> 成长，穿衣打扮，获得资格认证。</li>
+                    <li><strong>临官：</strong> 身体强壮，做官，吃皇粮，独立担当。</li>
                     <li><strong>帝旺：</strong> 巅峰，极限，到了顶头要走下坡路。</li>
-                    <li><strong>衰：</strong> 走下坡路，没精神。</li>
-                    <li><strong>病：</strong> 有毛病，缺陷，不正常。</li>
-                    <li><strong>死：</strong> 不动，心死，无气。</li>
-                    <li><strong>墓：</strong> 糊涂，被困，住院，坐牢，收敛。</li>
-                    <li><strong>绝：</strong> 无影无踪，彻底没有。</li>
-                    <li><strong>胎：</strong> 酝酿，计划，刚有想法。</li>
-                    <li><strong>养：</strong> 休养，积蓄力量，观望。</li>
+                    <li><strong>衰：</strong> 走下坡路，没精神，力不从心。</li>
+                    <li><strong>病：</strong> 有毛病，缺陷，不正常，生病。</li>
+                    <li><strong>死：</strong> 不动，心死，无气，固执不化。</li>
+                    <li><strong>墓：</strong> 糊涂，被困，住院，坐牢，收敛（旺为仓库，衰为坟墓）。</li>
+                    <li><strong>绝：</strong> 无影无踪，彻底断绝，毫无希望（绝处逢生另论）。</li>
+                    <li><strong>胎：</strong> 酝酿，计划，刚有想法，怀孕。</li>
+                    <li><strong>养：</strong> 休养，积蓄力量，观望，领养。</li>
                 </ul>
+
+                <h3>五行“生、旺、墓、绝”核心速查表（六爻最常用四宫）</h3>
+                <div class="table-wrap">
+                    <table class="compact-table">
+                        <tr><th>五行</th><th>长生（起点）</th><th>帝旺（极盛）</th><th>墓库（收敛/受困）</th><th>绝地（断绝/最低谷）</th></tr>
+                        <tr><td class="wx-木">木</td><td>亥</td><td>卯</td><td>未</td><td>申</td></tr>
+                        <tr><td class="wx-火">火</td><td>寅</td><td>午</td><td>戌</td><td>亥</td></tr>
+                        <tr><td class="wx-金">金</td><td>巳</td><td>酉</td><td>丑</td><td>寅</td></tr>
+                        <tr><td class="wx-水">水 / 土（随水）</td><td>申</td><td>子</td><td>辰</td><td>巳</td></tr>
+                    </table>
+                </div>
             </article>
 
             <article id="dongjing" class="wiki-article">
-                <h2>动静之机</h2>
-                <h3>化进与化退</h3>
-                <p><strong>化进（吉）：</strong> 寅化卯、巳化午、申化酉、亥化子、丑化辰、辰化未、未化戌、戌化丑。<br>
-                代表事情向前发展，力量增强。</p>
-                <p><strong>化退（凶）：</strong> 卯化寅、午化巳、酉化申、子化亥...（与化进相反）。<br>
-                代表事情倒退，后悔，力量减弱。</p>
+                <h2>动静之机与动变图谱</h2>
+                <p>有动爻就有变化，有变化就有趋势。看懂动爻化出的变爻指向何方，就能看出事情“接下来往哪走”。</p>
+
+                <!-- 图解9：动爻八大常见变化速查图卡 -->
+                <div class="diagram-card">
+                    <div class="diagram-title"><i class="ri-git-branch-line"></i>图解 9：动爻八大常见动变图谱（变爻对本动爻的作用）</div>
+                    <div class="mutation-grid">
+                        <div class="mutation-card good">
+                            <h5>1. 回头生（大吉）</h5>
+                            <div class="mut-ex">如：寅木动化亥水</div>
+                            <p>变爻生本动爻，代表有靠山、后劲足、越走越顺。</p>
+                        </div>
+                        <div class="mutation-card bad">
+                            <h5>2. 回头克（大凶）</h5>
+                            <div class="mut-ex">如：巳火动化子水</div>
+                            <p>变爻反克本动爻，好比自己砸自己锅，事败于半途。</p>
+                        </div>
+                        <div class="mutation-card good">
+                            <h5>3. 化进神（吉）</h5>
+                            <div class="mut-ex">寅化卯 · 巳化午 · 申化酉 · 亥化子 · 丑辰未戌顺进</div>
+                            <p>力量层层推进，代表事业升迁、病情加重要区分吉凶神。</p>
+                        </div>
+                        <div class="mutation-card bad">
+                            <h5>4. 化退神（退缩）</h5>
+                            <div class="mut-ex">卯化寅 · 午化巳 · 酉化申 · 子化亥 · 戌未辰丑逆退</div>
+                            <p>心灰意冷、主动退出、事情缩水（忌神化退反为吉）。</p>
+                        </div>
+                        <div class="mutation-card neutral">
+                            <h5>5. 化空（落空）</h5>
+                            <div class="mut-ex">动爻化出旬空地支</div>
+                            <p>结果一时抓不到、延迟兑现，须待出空之日方实。</p>
+                        </div>
+                        <div class="mutation-card bad">
+                            <h5>6. 化破（破散）</h5>
+                            <div class="mut-ex">动爻化出月破地支</div>
+                            <p>变爻逢月建冲破，有头无尾，最终难堪大用。</p>
+                        </div>
+                        <div class="mutation-card neutral">
+                            <h5>7. 化墓（被困）</h5>
+                            <div class="mut-ex">如：木动化未土</div>
+                            <p>动而入墓，主被束缚、住院、进仓，须冲开墓库方出。</p>
+                        </div>
+                        <div class="mutation-card bad">
+                            <h5>8. 化绝（断绝）</h5>
+                            <div class="mut-ex">如：寅卯木动化申金</div>
+                            <p>走到尽头、缘分断绝，除非日月强生扶方能绝处逢生。</p>
+                        </div>
+                    </div>
+                </div>
+
+                <h3>静卦、独发与多动怎么断？</h3>
+                <ul>
+                    <li><strong>六爻安静（静卦）：</strong> 事态平稳或尚未启动。直接看用神与世爻在月建、日辰的旺衰，以及世应关系、是否有暗动之爻。</li>
+                    <li><strong>独发（仅一爻动）：</strong> 所谓“独发易取，乱动难寻”，全卦核心矛盾就集中在这个动爻上。</li>
+                    <li><strong>乱动（三爻以上齐动）：</strong> 不可胡子眉毛一把抓！优先抓<strong>持世爻、用神、元神、忌神</strong>这四个关键角色，其余闲动可暂作参考背景。</li>
+                </ul>
+
                 <h3>暗动</h3>
-                <p>静爻旺相（得月建生扶），被日辰相冲，为暗动。代表私下谋划、有人暗中相助或作梗。</p>
+                <p>静爻<strong>旺相</strong>（得月建生扶或休囚不太过），被<strong>日辰相冲</strong>，称为“暗动”。（详见下一节 <a href="#yuepo-andong" onclick="scrollToId('yuepo-andong')">月破、日破与暗动专论</a>。）</p>
+            </article>
+
+            <article id="yuepo-andong" class="wiki-article">
+                <h2>月破、日破与暗动专论</h2>
+                <p>在六爻断卦里，“冲”是最容易让初学者看错的机关——同样是被日辰冲一下，<strong>有的爻越冲越猛（暗动），有的爻一冲就散架（日破）</strong>；同样是被月建冲（月破），有的彻底完蛋，有的过几天又活过来了。</p>
+
+                <h3>1. 同被日辰冲：暗动 vs 日破</h3>
+                <div class="diagram-card">
+                    <div class="diagram-title"><i class="ri-flashlight-line"></i>图解 A：日冲静爻的两极分化——暗动（点爆蓄力）vs 日破（雪上加霜）</div>
+                    <div class="compare-duo">
+                        <div class="muku-box is-ku">
+                            <h5>旺相静爻被日冲 ＝ 暗动</h5>
+                            <span class="muku-pill-head"><i class="ri-sparkling-2-line"></i> 旺相静爻逢日冲（如寅月卯木逢酉日冲）</span>
+                            <div class="muku-visual">
+                                <svg viewBox="0 0 210 108" aria-label="暗动图示">
+                                    <circle class="anim-kong-pulse" cx="105" cy="54" r="32" fill="rgba(217,119,6,0.16)" stroke="#d97706" stroke-width="2" stroke-dasharray="4 3"/>
+                                    <circle cx="105" cy="54" r="14" fill="#fbbf24"/>
+                                    <line class="anim-flow-line" x1="36" y1="54" x2="72" y2="54" stroke="#d97706" stroke-width="2.4"/>
+                                    <line class="anim-flow-line" x1="174" y1="54" x2="138" y2="54" stroke="#d97706" stroke-width="2.4"/>
+                                </svg>
+                            </div>
+                            <div class="muku-state-line">得月建生扶 · 旺相有根</div>
+                            <span class="muku-outcome-pill">暗中发动 → 力量等同明动，应期极快</span>
+                            <p class="muku-desc">本身有气，被日辰一冲就像扣动扳机：主私下悄悄行动、暗中有人帮忙（或暗中作梗），事往往就在这两天突然推进。</p>
+                        </div>
+
+                        <div class="muku-box is-mu">
+                            <h5>休囚静爻被日冲 ＝ 日破</h5>
+                            <span class="muku-pill-head"><i class="ri-close-circle-line"></i> 衰弱无气再遭日冲</span>
+                            <div class="muku-visual">
+                                <svg viewBox="0 0 210 108" aria-label="日破图示">
+                                    <g class="anim-fuyin">
+                                        <circle cx="105" cy="54" r="24" fill="rgba(220,38,38,0.12)" stroke="#dc2626" stroke-width="1.8" stroke-dasharray="5 4"/>
+                                        <line x1="92" y1="41" x2="118" y2="67" stroke="#dc2626" stroke-width="2.4" stroke-linecap="round"/>
+                                        <line x1="118" y1="41" x2="92" y2="67" stroke="#dc2626" stroke-width="2.4" stroke-linecap="round"/>
+                                    </g>
+                                </svg>
+                            </div>
+                            <div class="muku-state-line">月克无气 · 根基已虚</div>
+                            <span class="muku-outcome-pill">一冲即散 → 彻底无力、难以成事</span>
+                            <p class="muku-desc">本来就休囚衰弱，再被日辰重重冲克，叫“日破”（冲散）：代表半途而废、信心崩塌、彻底失去生克能力。</p>
+                        </div>
+                    </div>
+                </div>
+
+                <h3>2. 月破：真破 vs 假破（四维辨析）</h3>
+                <p>被当月月建相冲之爻叫<strong>月破</strong>（如亥月巳爻破、卯月酉爻破）。在《增删卜易》体系中，月破绝非一律判死刑：</p>
+                <div class="diagram-card">
+                    <div class="diagram-title"><i class="ri-hammer-line"></i>图解 B：月破“真破（彻底没戏）”vs“假破（待时填实）”</div>
+                    <div class="matrix-grid">
+                        <div class="matrix-card bad-card"><h5>❌ 真破 1：休囚安静月破</h5><p>月建冲破，日辰不生不动、卦中又无动爻相生，叫“破而无救”，彻底无用。</p></div>
+                        <div class="matrix-card bad-card"><h5>❌ 真破 2：动而化破/受克</h5><p>动爻化出月破变爻，或本爻月破又被日辰/动爻克伤，有头无尾难堪大用。</p></div>
+                        <div class="matrix-card good-card"><h5>✅ 假破 1：太岁/日建救破</h5><p>虽逢月破，但恰好<strong>临年建太岁</strong>或<strong>临日建</strong>、或得日辰与旺动爻连环相生，仅是“当下暂时卡顿”。</p></div>
+                        <div class="matrix-card good-card"><h5>✅ 假破 2：破而逢合</h5><p>月破之爻若得日辰或卦中动爻相合（如酉月卯破，遇戌日来合），叫“破而逢合”，出月或值日即完好如初。</p></div>
+                    </div>
+                    <p class="diagram-caption"><strong>月破应期口诀：</strong> 假破之爻待<strong>出月填实之日</strong>（如申月寅破，待寅日或出申月），或待<strong>逢合补破之日</strong>（如亥日合寅）即转危为安。</p>
+                </div>
+            </article>
+
+            <article id="zhuyao" class="wiki-article">
+                <h2>动爻博弈：贪生/贪合忘克</h2>
+                <p>多爻齐动时，五行生克并非机械死算，而是存在“趋利避害”的博弈优先级——最核心的两条法则就是<strong>“贪生忘克”</strong>与<strong>“贪合忘克”</strong>。</p>
+
+                <!-- 图解：贪生忘克 vs 贪合忘克 -->
+                <div class="diagram-card">
+                    <div class="diagram-title"><i class="ri-exchange-funds-line"></i>图解：动爻高级博弈——贪生忘克（通关）vs 贪合忘克（合绊）</div>
+                    <div class="compare-duo">
+                        <div class="compare-box">
+                            <h5>① 贪生忘克（通关化敌）</h5>
+                            <svg class="diagram-svg" viewBox="0 0 260 120" aria-label="贪生忘克示意图">
+                                <defs><marker id="zy-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M 0 1 L 10 5 L 0 9 z" fill="#16a34a"/></marker></defs>
+                                <rect x="10" y="40" width="60" height="34" rx="6" fill="var(--bg-color)" stroke="#dc2626"/>
+                                <text x="40" y="61" text-anchor="middle" fill="var(--text-primary)" font-size="11" font-weight="bold">忌神(金)</text>
+                                <rect x="100" y="40" width="60" height="34" rx="6" fill="var(--highlight-bg)" stroke="#16a34a"/>
+                                <text x="130" y="61" text-anchor="middle" fill="#16a34a" font-size="11" font-weight="bold">通关(水)</text>
+                                <rect x="190" y="40" width="60" height="34" rx="6" fill="var(--bg-color)" stroke="var(--accent-color)"/>
+                                <text x="220" y="61" text-anchor="middle" fill="var(--accent-color)" font-size="11" font-weight="bold">用神(木)</text>
+                                <line class="anim-flow-line" x1="70" y1="57" x2="98" y2="57" stroke="#16a34a" stroke-width="2" marker-end="url(#zy-g)"/>
+                                <line class="anim-flow-line" x1="160" y1="57" x2="188" y2="57" stroke="#16a34a" stroke-width="2" marker-end="url(#zy-g)"/>
+                                <path d="M 40 40 Q 130 5 220 40" fill="none" stroke="var(--text-tertiary)" stroke-width="1.2" stroke-dasharray="3 3"/>
+                                <text x="130" y="18" text-anchor="middle" fill="var(--text-tertiary)" font-size="10">金本克木，见水转生而忘克</text>
+                            </svg>
+                            <p>敌人（忌神）遇到中介（水）时，优先选择相生，不再直接伤害用神。</p>
+                        </div>
+                        <div class="compare-box">
+                            <h5>② 贪合忘克（合住解围）</h5>
+                            <svg class="diagram-svg" viewBox="0 0 260 120" aria-label="贪合忘克示意图">
+                                <rect x="14" y="40" width="66" height="34" rx="6" fill="var(--bg-color)" stroke="#dc2626"/>
+                                <text x="47" y="61" text-anchor="middle" fill="var(--text-primary)" font-size="11" font-weight="bold">忌神(卯木)</text>
+                                <rect x="96" y="40" width="66" height="34" rx="6" fill="var(--highlight-bg)" stroke="#f59e0b"/>
+                                <text x="129" y="61" text-anchor="middle" fill="#d97706" font-size="11" font-weight="bold">来合(戌土)</text>
+                                <rect x="184" y="40" width="66" height="34" rx="6" fill="var(--bg-color)" stroke="var(--accent-color)"/>
+                                <text x="217" y="61" text-anchor="middle" fill="var(--accent-color)" font-size="11" font-weight="bold">用神(辰土)</text>
+                                <line class="anim-flow-line" x1="80" y1="57" x2="96" y2="57" stroke="#f59e0b" stroke-width="2.5"/>
+                                <text x="88" y="34" text-anchor="middle" fill="#d97706" font-size="10" font-weight="bold">卯戌合</text>
+                                <text x="130" y="102" text-anchor="middle" fill="var(--text-secondary)" font-size="10">忌神被他人合绊，腾不出手去克用神</text>
+                            </svg>
+                            <p>动爻（或日建、变爻）把忌神牢牢合住，叫“合绊解救”；须待冲开合局方再克。</p>
+                        </div>
+                    </div>
+                </div>
+                <p><strong>实战补充铁则：</strong> ① <strong>动不为空：</strong> 旺相动爻虽逢旬空，仍有三分生克之力；② <strong>月破遇合则解：</strong> 破爻逢日辰或动爻相合，称为“破而逢合”，出月即可复原。</p>
             </article>
 
             <article id="feifu" class="wiki-article">
                 <h2>飞神与伏神</h2>
-                <p><strong>飞生伏：</strong> 得长生，吉。有人罩着。<br>
-                <strong>飞克伏：</strong> 伤身，凶。被压制，出不来。<br>
-                <strong>伏生飞：</strong> 泄气。我在付出，能量被吸走。<br>
-                <strong>伏克飞：</strong> 出暴。一旦出来，力量巨大。</p>
+                <p>当所求测的六亲（用神）在本卦六个爻中根本没有出现时，它就“藏”在本宫首卦（八纯卦）的对应爻位之下，称为<strong>伏神</strong>；本卦同一爻位上原本压着它的爻，称为<strong>飞神</strong>。</p>
+
+                <!-- 飞神伏神三重互动动画工坊 -->
+                <div data-widget="feifu-demo"></div>
+
+                <div class="highlight-box">
+                    <strong>飞伏速记口诀：</strong><br>
+                    • <strong>飞生伏：</strong> 有人暗中罩着，伏神易出。<br>
+                    • <strong>飞克伏：</strong> 上方压制极重，必须把飞神冲开、克走或飞神空破才能出来。<br>
+                    • <strong>伏生飞：</strong> 暗中耗损付出，能量被飞神吸走。<br>
+                    • <strong>伏克飞：</strong> 一旦伏神旺极，直接把飞神掀翻出暴。
+                </div>
             </article>
 
             <article id="kongwang" class="wiki-article">
-                <h2>空亡与墓绝</h2>
-                <p><strong>真空：</strong> 休囚旬空，事黄了。<br>
-                <strong>假空：</strong> 旺相旬空，动爻旬空。代表暂时不在、心不实、待时而动。出空（填实/冲空）之日应验。</p>
-                <p><strong>墓库：</strong> 金墓丑，木墓未，水土墓辰，火墓戌。旺为库（存钱），衰为墓（进医院）。</p>
+                <h2>旬空与真空假空</h2>
+                <p>十天干配十二地支，每旬必有两位地支轮空，称为“旬空”。空亡并非一律主凶，核心在于分清<strong>真空</strong>与<strong>假空</strong>。</p>
+
+                <!-- 图解：真空 vs 假空对比 SVG -->
+                <div class="diagram-card">
+                    <div class="diagram-title"><i class="ri-blur-off-line"></i>图解：真空（到底空）vs 假空（待时填实）</div>
+                    <div class="compare-duo">
+                        <div class="compare-box">
+                            <h5>真空 · 彻底落空</h5>
+                            <svg class="diagram-svg" viewBox="0 0 220 90" aria-label="真空示意图">
+                                <circle class="anim-kong-pulse" cx="110" cy="45" r="28" fill="none" stroke="#dc2626" stroke-width="2" stroke-dasharray="5 4"/>
+                                <text x="110" y="42" text-anchor="middle" fill="#dc2626" font-size="12" font-weight="bold">休囚 + 无救</text>
+                                <text x="110" y="58" text-anchor="middle" fill="var(--text-secondary)" font-size="10">出空也无用</text>
+                            </svg>
+                            <p>衰弱无气，又无日月动爻生扶（或动而化空、被克），事终成泡影。</p>
+                        </div>
+                        <div class="compare-box">
+                            <h5>假空 · 蓄势待发</h5>
+                            <svg class="diagram-svg" viewBox="0 0 220 90" aria-label="假空示意图">
+                                <circle cx="52" cy="45" r="22" fill="none" stroke="var(--accent-color)" stroke-width="1.8" stroke-dasharray="4 3"/>
+                                <text x="52" y="49" text-anchor="middle" fill="var(--accent-color)" font-size="11">暂空</text>
+                                <line class="anim-flow-line" x1="80" y1="45" x2="132" y2="45" stroke="#16a34a" stroke-width="2.2"/>
+                                <circle cx="164" cy="45" r="24" fill="var(--highlight-bg)" stroke="#16a34a" stroke-width="2.2"/>
+                                <text x="164" y="43" text-anchor="middle" fill="#16a34a" font-size="11" font-weight="bold">出空</text>
+                                <text x="164" y="57" text-anchor="middle" fill="var(--text-secondary)" font-size="10">填实应验</text>
+                            </svg>
+                            <p>旺相或动爻旬空，只是“时间未到/心意未决”，出空或冲空日即兑现。</p>
+                        </div>
+                    </div>
+                </div>
+                <p><strong>真空（事黄了）：</strong> 休囚无气又逢旬空，且无日月动爻生扶（如春月土爻空、秋月木爻空），或动而化空、伏而逢空皆无救，称为“真空到底空”。<br>
+                <strong>假空（待时而动）：</strong> 旺相旬空、临日月生扶旬空、或动爻旬空。代表暂时不在、心意未决、手续没走完；只要等到<strong>出空（出旬值日）或冲空之日</strong>，事情立刻应验。（关于入墓与入库的专论请见下一节 <a href="#muku" onclick="scrollToId('muku')">墓库专论</a>。）</p>
+
+                <h3>六十甲子六旬空亡速查表</h3>
+                <div class="table-wrap">
+                    <table class="compact-table">
+                        <tr><th>所在甲旬</th><th>包含日柱示例</th><th>旬空地支</th></tr>
+                        <tr><td>甲子旬</td><td>甲子 乙丑 丙寅 丁卯 戊辰 己巳 庚午 辛未 壬申 癸酉</td><td><strong>戌、亥</strong> 空</td></tr>
+                        <tr><td>甲戌旬</td><td>甲戌 乙亥 丙子 丁丑 戊寅 己卯 庚辰 辛巳 壬午 癸未</td><td><strong>申、酉</strong> 空</td></tr>
+                        <tr><td>甲申旬</td><td>甲申 乙酉 丙戌 丁亥 戊子 己丑 庚寅 辛卯 壬辰 癸巳</td><td><strong>午、未</strong> 空</td></tr>
+                        <tr><td>甲午旬</td><td>甲午 乙未 丙申 丁酉 戊戌 己亥 庚子 辛丑 壬寅 癸卯</td><td><strong>辰、巳</strong> 空</td></tr>
+                        <tr><td>甲辰旬</td><td>甲辰 乙巳 丙午 丁未 戊申 己酉 庚戌 辛亥 壬子 癸丑</td><td><strong>寅、卯</strong> 空</td></tr>
+                        <tr><td>甲寅旬</td><td>甲寅 乙卯 丙辰 丁巳 戊午 己未 庚申 辛酉 壬戌 癸亥</td><td><strong>子、丑</strong> 空</td></tr>
+                    </table>
+                </div>
+            </article>
+
+            <article id="muku" class="wiki-article">
+                <h2>墓库专论：何为墓、何为库</h2>
+                <p>六爻实战中常听到“入墓”和“入库”，两者在字面上只差一字，吉凶却往往<strong>天差地别</strong>！《增删卜易》云：<strong>“有气者为库，无气者为墓。”</strong> 墓和库本身都代表“被装进一个容器里”，装进去是好事还是坏事，完全取决于里面那个爻是强还是弱。</p>
+
+                <h3>1. 怎么区分“库”与“墓”？</h3>
+                <div class="diagram-card">
+                    <div class="diagram-title"><i class="ri-safe-2-line"></i>图解 A：旺相入「库」（藏宝蓄势）vs 休囚入「墓」（受困埋葬）</div>
+                    <div class="compare-duo">
+                        <div class="muku-box is-ku">
+                            <h5>旺相有气 ＝ 入「库」（吉 · 收藏）</h5>
+                            <span class="muku-pill-head"><i class="ri-safe-2-line"></i> 银行金库 · 蓄水池</span>
+                            <div class="muku-visual">
+                                <svg viewBox="0 0 210 108" aria-label="旺相入库图示">
+                                    <rect x="28" y="14" width="154" height="80" rx="12" fill="none" stroke="#d97706" stroke-width="2"/>
+                                    <path d="M 42 24 H 56 M 42 24 V 38 M 168 24 H 154 M 168 24 V 38 M 42 84 H 56 M 42 84 V 70 M 168 84 H 154 M 168 84 V 70" stroke="#fbbf24" stroke-width="2" stroke-linecap="round"/>
+                                    <circle class="anim-kong-pulse" cx="105" cy="54" r="24" fill="#fbbf24" fill-opacity="0.25" stroke="#d97706" stroke-width="1.8"/>
+                                    <circle cx="105" cy="54" r="10" fill="#fbbf24"/>
+                                    <circle class="anim-rise-arrow" cx="72" cy="40" r="3" fill="#fbbf24"/>
+                                    <circle class="anim-rise-arrow" cx="138" cy="68" r="2.8" fill="#16a34a"/>
+                                </svg>
+                            </div>
+                            <div class="muku-state-line">得月日生扶 · 能量充沛</div>
+                            <span class="muku-outcome-pill">逢冲开库 → 取出来大发</span>
+                            <p class="muku-desc">旺相之爻入墓称为<strong>“入库”</strong>：代表存钱、货物入仓、暗中蓄力或受大平台庇护。</p>
+                        </div>
+
+                        <div class="muku-box is-mu">
+                            <h5>休囚无气 ＝ 入「墓」（凶 · 被困）</h5>
+                            <span class="muku-pill-head"><i class="ri-lock-2-line"></i> 牢笼 · 住院 · 坟墓</span>
+                            <div class="muku-visual">
+                                <svg viewBox="0 0 210 108" aria-label="休囚入墓图示">
+                                    <rect x="28" y="14" width="154" height="80" rx="12" fill="none" stroke="#dc2626" stroke-width="1.8" stroke-dasharray="6 4"/>
+                                    <line x1="68" y1="16" x2="68" y2="92" stroke="#dc2626" stroke-width="1.4" opacity="0.4"/>
+                                    <line x1="142" y1="16" x2="142" y2="92" stroke="#dc2626" stroke-width="1.4" opacity="0.4"/>
+                                    <g class="anim-fuyin">
+                                        <circle cx="105" cy="54" r="20" fill="rgba(220,38,38,0.14)" stroke="#dc2626" stroke-width="1.6"/>
+                                        <circle cx="105" cy="54" r="7" fill="#dc2626"/>
+                                    </g>
+                                </svg>
+                            </div>
+                            <div class="muku-state-line">月克日克 · 衰弱无助</div>
+                            <span class="muku-outcome-pill">困在其中 → 糊涂 · 被关 · 难动弹</span>
+                            <p class="muku-desc">休囚破败之爻入墓称为<strong>“入墓”</strong>：代表被关押、住院卧床、心里糊涂或事败被埋。</p>
+                        </div>
+                    </div>
+                </div>
+
+                <h3>2. 辰戌丑未四大墓库与“冲开”规律</h3>
+                <p>十二地支中，唯有<strong>辰、戌、丑、未</strong>四个土支充当五行的墓库（即四季之末，万物归藏之处）：</p>
+                <div class="diagram-card">
+                    <div class="diagram-title"><i class="ri-archive-drawer-line"></i>图解 B：四大墓库归属、冲开钥匙与取象场景</div>
+                    <div class="matrix-grid">
+                        <div class="matrix-card"><h5>🌊 辰（水土库） <span class="matrix-badge">戌日/月冲开</span></h5><p><strong>谁入辰：</strong> 亥、子水及土爻。<br><strong>物象：</strong> 水库、水池、鱼塘、大水缸、地下室、公检法牢房。</p></div>
+                        <div class="matrix-card"><h5>🌳 未（木库） <span class="matrix-badge">丑日/月冲开</span></h5><p><strong>谁入未：</strong> 寅、卯木。<br><strong>物象：</strong> 木柜、衣橱、花园、木材厂、书箱、中药房。</p></div>
+                        <div class="matrix-card"><h5>🔥 戌（火库） <span class="matrix-badge">辰日/月冲开</span></h5><p><strong>谁入戌：</strong> 巳、午火。<br><strong>物象：</strong> 变电站、锅炉房、窑炉、学校、寺庙、弹药库。</p></div>
+                        <div class="matrix-card"><h5>⚔️ 丑（金库） <span class="matrix-badge">未日/月冲开</span></h5><p><strong>谁入丑：</strong> 申、酉金。<br><strong>物象：</strong> 银行金库、保险柜、车库、工厂车间、医院手术室。</p></div>
+                    </div>
+                </div>
+
+                <h3>3. 四种常见的“入墓”路径</h3>
+                <ul>
+                    <li><strong>① 入日墓：</strong> 卦中某爻恰好撞进日辰的墓库（如申酉金爻在乙丑日占卦），当天就处于受困或隐藏状态。</li>
+                    <li><strong>② 入动墓：</strong> 卦中有另一个动爻是墓库（如辰土发动），把旁边的静爻（亥子水）装了进去，常见于“被人管住/被收纳”。</li>
+                    <li><strong>③ 动化入墓：</strong> 某爻自己发动，直接变出自己的墓库（如木爻动化未土），叫“自投罗网”或“主动躲进仓库”。</li>
+                    <li><strong>④ 随鬼入墓：</strong> 测疾病或官非最凶之象——世爻或用神与官鬼同墓（如世爻化鬼入墓），主危重难治或牢狱之灾。</li>
+                </ul>
+
+                <h3>4. 六亲入库 vs 入墓分别代表什么？</h3>
+                <div class="table-wrap">
+                    <table class="compact-table">
+                        <tr><th>六亲类别</th><th>旺相入「库」（吉 / 储藏）</th><th>休囚入「墓」（凶 / 受困）</th></tr>
+                        <tr><td><strong>妻财爻</strong></td><td>财入库：存进银行、积攒财富、私房钱、货存仓库（逢冲大发）</td><td>财入墓：资金套牢、账目卡死、女友/妻子住院或受委屈</td></tr>
+                        <tr><td><strong>官鬼爻</strong></td><td>官入库：手握实权未显露、幕后高层、等待提拔任命</td><td>官入墓：工作被边缘化、病灶深藏难查、丈夫生病或牢狱之忧</td></tr>
+                        <tr><td><strong>父母爻</strong></td><td>父入库：合同证件妥善收好、房产增值保值、学识深藏</td><td>父入墓：证件遗失压箱底、长辈住院卧床、房产被查封抵押</td></tr>
+                        <tr><td><strong>子孙爻</strong></td><td>孙入库：福神蓄势、孩子寄宿在校、技术研发储备</td><td>孙入墓：孩子/宠物走失或生病、医药无效、快乐被剥夺</td></tr>
+                        <tr><td><strong>兄弟爻</strong></td><td>兄入库：竞争对手被暂时收编或按兵不动（反利求财）</td><td>兄入墓：兄弟朋友受困、合伙人出事、团队散架</td></tr>
+                        <tr><td><strong>世爻（自己）</strong></td><td>世入库：低调潜伏、在体制/大平台内受保护、闭关修炼</td><td>世入墓：心里糊涂拿不定主意、懒散抑郁、生病住院或被限制自由</td></tr>
+                    </table>
+                </div>
+
+                <div class="highlight-box">
+                    <strong>出墓解困总诀：</strong><br>
+                    “旺库逢冲则发，衰墓逢冲则出。”<br>
+                    例如：旺相的妻财子水入于辰库，要等到<strong>戌日/戌月</strong>冲开辰库才算真正拿到大钱；休囚的世爻入于未墓，也要等到<strong>丑日/丑月</strong>冲开未墓才能走出迷茫或出院！
+                </div>
             </article>
 
             <article id="chonghe" class="wiki-article">
-                <h2>冲合与反伏</h2>
+                <h2>六合、六冲与三合局</h2>
+
+                <!-- 图解：六合 · 六冲 · 三合局动效图卡 -->
+                <div class="diagram-card">
+                    <div class="diagram-title"><i class="ri-links-line"></i>图解：六合（羁绊）· 六冲（散局）· 三合局（聚阵）动态机理</div>
+                    <div class="chonghe-anim-grid">
+                        <div class="chonghe-card">
+                            <svg width="80" height="44" viewBox="0 0 80 44"><circle cx="28" cy="22" r="12" fill="none" stroke="#16a34a" stroke-width="2"/><circle cx="52" cy="22" r="12" fill="none" stroke="#16a34a" stroke-width="2"/></svg>
+                            <h5>六合（羁绊）</h5>
+                            <p>环环相扣，合好难分、拖延缠绵</p>
+                        </div>
+                        <div class="chonghe-card">
+                            <svg width="80" height="44" viewBox="0 0 80 44"><g class="anim-fanyin"><line x1="16" y1="22" x2="34" y2="22" stroke="#dc2626" stroke-width="2.5"/><line x1="46" y1="22" x2="64" y2="22" stroke="#dc2626" stroke-width="2.5"/><text x="40" y="26" text-anchor="middle" fill="#dc2626" font-size="13" font-weight="bold">⚡</text></g></svg>
+                            <h5>六冲（散局）</h5>
+                            <p>干脆利落、散伙快结、近病速愈</p>
+                        </div>
+                        <div class="chonghe-card">
+                            <svg width="80" height="44" viewBox="0 0 80 44"><polygon class="anim-slow-spin" points="40,6 58,36 22,36" fill="none" stroke="#2563eb" stroke-width="2"/></svg>
+                            <h5>三合局（聚阵）</h5>
+                            <p>三方联动成局，能量翻倍</p>
+                        </div>
+                    </div>
+                </div>
                 <ul>
-                    <li><strong>六合卦：</strong> 难解难分，测婚主久，测病主死拖，测官司主没完没了。</li>
-                    <li><strong>六冲卦：</strong> 痛快干脆，测婚主散，测病近病愈、久病死，测合作主散伙。</li>
-                    <li><strong>反吟：</strong> 地支相冲（如子变午）。主反复无常，折腾，痛苦。</li>
-                    <li><strong>伏吟：</strong> 地支相同（如子变子）。主呻吟难受、趴着不动、进退两难。</li>
+                    <li><strong>六合卦（天地否、地天泰、水泽节、泽水困、山火贲、火山旅、雷地豫、地雷复）：</strong> 难解难分，测婚主久、分手难断，测病主缠绵拖延，测官司主没完没了。</li>
+                    <li><strong>六冲卦（八纯卦 + 天雷无妄、雷天大壮）：</strong> 痛快干脆、事急变快。测婚主散，测合作主散伙，但测<strong>近病逢冲即愈</strong>、测官司讨债反主快结。</li>
+                    <li><strong>先合后冲 vs 先冲后合：</strong> 本卦六合变六冲，主好景不长、先合后散；本卦六冲变六合，主先难后易、先分后合。</li>
                 </ul>
+
+                <h3>三合局成局四大形态（与“虚一待用”）</h3>
+                <div class="matrix-grid">
+                    <div class="matrix-card"><h5>① 三爻齐动（最强）</h5><p>本卦内恰好三合的三个地支全部发动（如寅、午、戌三爻皆动），力量排山倒海。</p></div>
+                    <div class="matrix-card"><h5>② 两动 + 日月凑齐</h5><p>卦中两爻发动，加上月建或日辰补齐第三字（最常见！如案例一亥月+动卯+世未成木局）。</p></div>
+                    <div class="matrix-card"><h5>③ 一动化变 + 第三方</h5><p>某一爻动而化出三合的另一字，再与卦中动爻或日月凑齐（如四爻卯动化亥，加未日）。</p></div>
+                    <div class="matrix-card"><h5>④ 虚一待用（应期密码）</h5><p>已有两字发动、偏缺一字（或一字旬空），等到未来<strong>补齐缺字之日/月</strong>（或出空之日）瞬间成局爆发！</p></div>
+                </div>
+            </article>
+
+            <article id="fanyin-fuyin" class="wiki-article">
+                <h2>反吟与伏吟专论</h2>
+                <p>《增删卜易》把“反吟、伏吟”列为判断事态<strong>反复折腾</strong>还是<strong>停滞呻吟</strong>的重要全盘信号，实战中必须分清“卦变”与“爻变”，以及发生在“内卦”还是“外卦”。</p>
+
+                <div class="diagram-card">
+                    <div class="diagram-title"><i class="ri-repeat-line"></i>图解：反吟（往复折腾）vs 伏吟（停滞呻吟）动效拆解</div>
+                    <div class="compare-duo">
+                        <div class="muku-box is-mu">
+                            <h5>反吟 · 反复无常、去而复返</h5>
+                            <span class="muku-pill-head"><i class="ri-arrow-left-right-line"></i> 卦反吟 / 爻反吟（地支相冲）</span>
+                            <div class="muku-visual">
+                                <svg viewBox="0 0 210 108" aria-label="反吟动画">
+                                    <g class="anim-fanyin">
+                                        <rect x="42" y="34" width="46" height="38" rx="8" fill="var(--highlight-bg)" stroke="#dc2626" stroke-width="1.8"/>
+                                        <text x="65" y="57" text-anchor="middle" fill="#dc2626" font-size="12" font-weight="bold">子水</text>
+                                        <path d="M 94 46 H 116 M 116 60 H 94" stroke="#dc2626" stroke-width="2" stroke-linecap="round"/>
+                                        <rect x="122" y="34" width="46" height="38" rx="8" fill="var(--highlight-bg)" stroke="#dc2626" stroke-width="1.8"/>
+                                        <text x="145" y="57" text-anchor="middle" fill="#dc2626" font-size="12" font-weight="bold">午火</text>
+                                    </g>
+                                </svg>
+                            </div>
+                            <div class="muku-state-line">内反主己方摇摆 · 外反主对方/环境突变</div>
+                            <span class="muku-outcome-pill">主事情拉扯反复 · 去了又回 · 改来改去</span>
+                            <p class="muku-desc"><strong>卦反吟：</strong> 如乾变巽、坤变震（上下六爻全冲）；<strong>爻反吟：</strong> 动爻地支变出相冲之支（如子变午、寅变申）。</p>
+                        </div>
+
+                        <div class="muku-box is-ku">
+                            <h5>伏吟 · 原地不动、内心呻吟</h5>
+                            <span class="muku-pill-head"><i class="ri-pause-circle-line"></i> 卦伏吟 / 爻伏吟（地支相同）</span>
+                            <div class="muku-visual">
+                                <svg viewBox="0 0 210 108" aria-label="伏吟动画">
+                                    <g class="anim-fuyin">
+                                        <rect x="52" y="28" width="106" height="52" rx="10" fill="var(--highlight-bg)" stroke="#d97706" stroke-width="2"/>
+                                        <line x1="80" y1="54" x2="130" y2="54" stroke="#d97706" stroke-width="2.5" stroke-dasharray="4 4"/>
+                                    </g>
+                                </svg>
+                            </div>
+                            <div class="muku-state-line">内伏主自己内耗 · 外伏主对方装死不推进</div>
+                            <span class="muku-outcome-pill">主进退两难 · 拖延卡死 · 愁闷呻吟</span>
+                            <p class="muku-desc"><strong>卦伏吟：</strong> 乾变震、震变乾（纳甲地支完全一样）；<strong>爻伏吟：</strong> 动爻变出同地支，好比原地踏步越想越难受。</p>
+                        </div>
+                    </div>
+                </div>
+
+                <h3>反伏吟在不同占事中的吉凶翻转</h3>
+                <div class="table-wrap">
+                    <table class="compact-table">
+                        <tr><th>占测事项</th><th>遇「反吟」（冲动反复）</th><th>遇「伏吟」（停滞内耗）</th></tr>
+                        <tr><td><strong>感情婚姻</strong></td><td>分分合合、吵了又和、前任回头或两边拉扯</td><td>冷战僵持、想分分不掉、心里憋屈呻吟</td></tr>
+                        <tr><td><strong>出行出差</strong></td><td>行程生变、到了地方又折返、改签退票</td><td>被困在原地走不掉、行程一拖再拖</td></tr>
+                        <tr><td><strong>失物寻人</strong></td><td><strong>反主“去而复返”</strong>，人或东西自己回来了！</td><td>藏在原处不动，但短期很难找到（须冲开）</td></tr>
+                        <tr><td><strong>求财事业</strong></td><td>方案朝令夕改、钱财来回进出不落袋</td><td>回款卡死、项目停摆、心里着急却推不动</td></tr>
+                        <tr><td><strong>健康疾病</strong></td><td>病情反复发作、刚退烧又复发</td><td>久病缠绵呻吟卧床，疼痛难忍拖延</td></tr>
+                    </table>
+                </div>
             </article>
 
             <article id="yougui" class="wiki-article">
                 <h2>游魂与归魂</h2>
-                <p><strong>游魂卦：</strong> 变宫变到外面去了。主心绪不宁、魂不守舍、到处乱跑、不想回家。<br>
-                <strong>归魂卦：</strong> 变回来了。主安定、保守、回家、出不去、苏醒。</p>
+
+                <!-- 图解：游魂外荡 vs 归魂返本 双轨动画 SVG -->
+                <div class="diagram-card">
+                    <div class="diagram-title"><i class="ri-footprint-line"></i>图解：游魂外荡 vs 归魂返本轨迹对比</div>
+                    <div class="compare-duo">
+                        <div class="compare-box">
+                            <h5>游魂卦（世在四爻）</h5>
+                            <svg class="diagram-svg" viewBox="0 0 220 110" aria-label="游魂轨迹">
+                                <circle cx="110" cy="55" r="34" fill="none" stroke="var(--border-color)" stroke-dasharray="4 3"/>
+                                <text x="110" y="59" text-anchor="middle" fill="var(--text-tertiary)" font-size="10">本宫原点</text>
+                                <circle class="anim-soul-wander" cx="110" cy="55" r="7" fill="#d97706"/>
+                            </svg>
+                            <p>魂魄游离在外：主心神不宁、到处乱跑、变动换岗、远行难归。</p>
+                        </div>
+                        <div class="compare-box">
+                            <h5>归魂卦（世在三爻）</h5>
+                            <svg class="diagram-svg" viewBox="0 0 220 110" aria-label="归魂轨迹">
+                                <circle cx="110" cy="55" r="34" fill="none" stroke="var(--accent-color)" stroke-opacity="0.35"/>
+                                <circle cx="110" cy="55" r="14" fill="var(--highlight-bg)" stroke="var(--accent-color)"/>
+                                <circle class="anim-soul-return" cx="110" cy="55" r="6" fill="var(--accent-color)"/>
+                            </svg>
+                            <p>兜转终究归家：主安定守旧、回到原地、复合团圆、出不去。</p>
+                        </div>
+                    </div>
+                </div>
+
+                <p><strong>游魂八卦（每宫第7卦）：</strong> 火地晋、地火明夷、风泽中孚、泽风大过、山雷颐、天水讼、水天需、雷山小过。<br>
+                <strong>归魂八卦（每宫第8卦）：</strong> 火天大有、地水师、风山渐、泽雷随、山风蛊、天火同人、水地比、雷泽归妹。</p>
+
+                <h3>游魂 vs 归魂实战吉凶对照表</h3>
+                <div class="table-wrap">
+                    <table class="compact-table">
+                        <tr><th>占测场景</th><th>遇「游魂卦」（外荡不居）</th><th>遇「归魂卦」（返本归家）</th></tr>
+                        <tr><td><strong>外出 / 旅游 / 留学</strong></td><td><strong>吉：</strong> 一去不返、顺利出远门、长期驻外</td><td><strong>阻：</strong> 很快回来、甚至计划取消出不去</td></tr>
+                        <tr><td><strong>分手求复合</strong></td><td><strong>凶：</strong> 对方心已游走他处，不愿回头</td><td><strong>吉：</strong> 兜兜转转回到旧情原点，易复合</td></tr>
+                        <tr><td><strong>跳槽 / 换工作</strong></td><td><strong>动：</strong> 必然变动离开原单位、四处奔波</td><td><strong>留：</strong> 绕一圈还是留在原公司或回老东家</td></tr>
+                        <tr><td><strong>失物 / 寻人</strong></td><td>东西丢在外面或人已远走</td><td>东西就在家里未远，或人自己回家</td></tr>
+                    </table>
+                </div>
             </article>
 
-            <!-- ================= 第三卷：实战分类 ================= -->
+            <article id="jinzhuan" class="wiki-article">
+                <h2>卦身与特殊格局</h2>
+                <p>在正统六爻之外，古籍（如《卜筮正宗》《黄金策》）常辅以<strong>卦身</strong>来判断事情是否“落地成真”，并需识别几种高危或特殊格局。</p>
+
+                <!-- 图解：卦身定法与特殊格局拆解 -->
+                <div class="diagram-card">
+                    <div class="diagram-title"><i class="ri-compasses-2-line"></i>图解：定卦身口诀 &amp; 特殊格局速览</div>
+                    <div class="compare-duo">
+                        <div class="compare-box">
+                            <h5>安卦身速查法（看世爻阴阳）</h5>
+                            <p style="text-align:left; margin-top:4px;">
+                                • <strong>世爻为阳：</strong> 从初爻数「子」，顺数到世爻即得卦身地支。<br>
+                                • <strong>世爻为阴：</strong> 从初爻数「午」，顺数到世爻即得卦身地支。<br>
+                                <em>意义：</em> 卦身代表“事之实体”，若卦身不上卦或空破，多主事情虚浮无着落。
+                            </p>
+                        </div>
+                        <div class="compare-box">
+                            <h5>三大实战特殊格局</h5>
+                            <p style="text-align:left; margin-top:4px;">
+                                • <strong>随鬼入墓：</strong> 世爻随官鬼一同入墓（如世爻或用神衰而入墓库），测病最凶。<br>
+                                • <strong>独静之卦：</strong> 五爻皆动、仅一爻静，重点看那唯一安静之爻的象义。<br>
+                                • <strong>绝处逢生：</strong> 用神虽临绝地，但恰得旺相日辰或动爻回头生，主大起大落终获救。
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </article>
+
+            <!-- ================= 第三卷：实战总纲 ================= -->
+            <article id="duangua-sop" class="wiki-article">
+                <h2>六爻断卦标准六步法</h2>
+                <p>拿到一张完整的排盘后，新手最容易迷失在无数术语里。按以下标准 6 步依次推进，可以确保逻辑严密、不漏重点：</p>
+
+                <!-- 图解10：断卦标准六步决策流程图 -->
+                <div class="diagram-card">
+                    <div class="diagram-title"><i class="ri-flow-chart"></i>图解 10：从排盘到定应期的 6 步实战决策流程</div>
+                    <div class="flow-pipeline">
+                        <div class="flow-step">
+                            <span class="flow-step-num">1</span>
+                            <h5>审题定用神</h5>
+                            <p>明确测何事，锁定用神六亲，兼看世爻与应爻</p>
+                        </div>
+                        <div class="flow-arrow">→</div>
+                        <div class="flow-step">
+                            <span class="flow-step-num">2</span>
+                            <h5>察日月旺衰</h5>
+                            <p>看用神、世爻在月建与日辰是否得生扶、破、空</p>
+                        </div>
+                        <div class="flow-arrow">→</div>
+                        <div class="flow-step">
+                            <span class="flow-step-num">3</span>
+                            <h5>辨动变生克</h5>
+                            <p>看动爻化吉化凶（回头生克/进退），元忌谁占上风</p>
+                        </div>
+                        <div class="flow-arrow">→</div>
+                        <div class="flow-step">
+                            <span class="flow-step-num">4</span>
+                            <h5>观冲合全局</h5>
+                            <p>看是否成三合局、六合六冲、游魂归魂或反伏吟</p>
+                        </div>
+                        <div class="flow-arrow">→</div>
+                        <div class="flow-step">
+                            <span class="flow-step-num">5</span>
+                            <h5>取象配六神</h5>
+                            <p>结合六神、爻位、八卦意象还原人性心理与场景</p>
+                        </div>
+                        <div class="flow-arrow">→</div>
+                        <div class="flow-step">
+                            <span class="flow-step-num">6</span>
+                            <h5>断吉凶应期</h5>
+                            <p>先定成败吉凶，再依“病药原理”推算应验时间</p>
+                        </div>
+                    </div>
+                </div>
+            </article>
+
+            <article id="daizhan" class="wiki-article">
+                <h2>六亲转换与代占秘法</h2>
+                <p>当自己替别人占卜（例如：<strong>帮母亲问事业、帮老婆问财运、帮朋友问官司</strong>），不能死板地永远拿“我”的妻财或官鬼来套，而必须把<strong>“太极点（中心）”切换到那个人身上</strong>，再按五行生克重新翻译六亲！</p>
+
+                <div class="diagram-card">
+                    <div class="diagram-title"><i class="ri-user-shared-line"></i>图解：代占六亲转换逻辑（以太极点重构生克）</div>
+                    <div class="matrix-grid">
+                        <div class="matrix-card"><h5>代占父母的财运 <span class="matrix-badge">克父母者为财</span></h5><p>克父母者是<strong>妻财</strong>，所以父母的钱财在卦里依然看<strong>妻财爻</strong>；父母的身体病灶则看克父母的<strong>妻财爻</strong>。</p></div>
+                        <div class="matrix-card"><h5>女代占丈夫的财运 <span class="matrix-badge">克官鬼者为财</span></h5><p>官鬼（火）的妻财是金，金在女方卦里恰是<strong>子孙爻</strong>（或按生官鬼的财看：木生火，所以妻财反是丈夫的父母，<strong>子孙才是丈夫的钱财</strong>）！</p></div>
+                        <div class="matrix-card"><h5>男代占妻子的工作 <span class="matrix-badge">克妻财者为官</span></h5><p>克妻财者是<strong>兄弟爻</strong>（木克土，木是兄弟），所以妻子找工作/上司看<strong>兄弟爻</strong>；妻子的文凭/靠山（生妻财者）看<strong>子孙爻</strong>。</p></div>
+                        <div class="matrix-card"><h5>代占朋友的麻烦 <span class="matrix-badge">克兄弟者为鬼</span></h5><p>兄弟代表朋友，克兄弟者是<strong>官鬼爻</strong>（恰巧也是官司/病灶）；朋友的钱财（兄弟所克）依然是<strong>妻财爻</strong>。</p></div>
+                    </div>
+                    <p class="diagram-caption"><strong>万能口诀：</strong> 先锁定所代占亲属的本位六亲 A，再套用“<strong>生 A 为父母（文书靠山）、A 生为子孙（医药福神）、克 A 为官鬼（职位病灾）、A 克为妻财（钱财）、同 A 为兄弟（阻碍竞争）</strong>”。</p>
+                </div>
+            </article>
+
             <article id="fenlei" class="wiki-article">
                 <h2>实战分类断语</h2>
+
+                <!-- 图解：七大占事用神/元神/忌神速查矩阵 -->
+                <div class="diagram-card">
+                    <div class="diagram-title"><i class="ri-apps-2-line"></i>图解：七大高频占事「用神 · 喜神 · 忌神」速查矩阵</div>
+                    <div class="matrix-grid">
+                        <div class="matrix-card"><h5>测财运 <span class="matrix-badge">用神：妻财</span></h5><p><strong>喜：</strong>子孙（财源）动生<br><strong>忌：</strong>兄弟发动劫财</p></div>
+                        <div class="matrix-card"><h5>测事业/求职 <span class="matrix-badge">用神：官鬼/父母</span></h5><p><strong>喜：</strong>官鬼旺、父母相生<br><strong>忌：</strong>子孙发动剥官制鬼</p></div>
+                        <div class="matrix-card"><h5>测感情婚姻 <span class="matrix-badge">男财 / 女官</span></h5><p><strong>喜：</strong>世应相生相合<br><strong>忌：</strong>六冲、用神两现伏藏</p></div>
+                        <div class="matrix-card"><h5>测健康疾病 <span class="matrix-badge">用神：子孙(药)</span></h5><p><strong>喜：</strong>子孙旺、近病逢冲<br><strong>忌：</strong>官鬼（病灶）旺克世</p></div>
+                        <div class="matrix-card"><h5>测考试升学 <span class="matrix-badge">用神：父母/官鬼</span></h5><p><strong>喜：</strong>父官俱旺且相生<br><strong>忌：</strong>妻财发动克伤父母</p></div>
+                        <div class="matrix-card"><h5>测失物寻人 <span class="matrix-badge">用神：妻财/对应亲</span></h5><p><strong>喜：</strong>在内卦、归魂生合世<br><strong>忌：</strong>外卦游魂、玄武临鬼</p></div>
+                        <div class="matrix-card"><h5>测出行/合作 <span class="matrix-badge">世爻 / 应爻</span></h5><p><strong>喜：</strong>世旺子孙随、应生世<br><strong>忌：</strong>世破受克、应空画饼</p></div>
+                    </div>
+                </div>
+
                 <h3>1. 测财运</h3>
-                <p>妻财为用。财旺可得。子孙化进，财源滚滚。官鬼持世化兄弟，吃回扣。兄弟发动，防破财（除非子孙通关）。</p>
-                
+                <p>妻财为用，子孙为财源，兄弟为劫财。财旺且子孙动生财，财源滚滚。兄弟发动防破财（除非子孙发动通关）。官鬼持世克兄护财，若动化兄弟防暗耗回扣。</p>
+
                 <h3>2. 测事业</h3>
-                <p>官鬼为用。旺则有成。官在五爻为领导。官化进神，步步高升。最怕子孙发动（剥官制鬼），丢工作。</p>
-                
+                <p>官鬼为用（职位/机会），父母为用（单位/文书/平台）。官在五爻为高层领导，官化进神步步高升；最怕子孙发动（剥官制鬼），主辞职、被裁或丢工作。</p>
+
                 <h3>3. 测婚姻</h3>
-                <p>男测财，女测官。世应相生合吉，相克凶。财官伏藏，有第三者或对方有家室。先冲后合，先分后合。</p>
-                
+                <p>男测以妻财为主、应爻为辅；女测以官鬼为主、应爻为辅。世应相生相合吉，相克相冲凶。财官伏藏或两现，防有第三者或前任未断。先冲后合，先分后合。</p>
+
                 <h3>4. 测健康</h3>
-                <p>官鬼为病，子孙为药/医。近病逢六冲卦即愈。久病逢六冲卦必死（冲散元气）。用神化回头克，大凶。</p>
-                
+                <p>官鬼为病，子孙为药/医，世爻为病人自身。近病逢六冲卦即愈（把病冲散）；久病逢六冲卦大凶（冲散元气）。用神化回头克或世爻入墓绝，须格外警惕。</p>
+
                 <h3>5. 测考试</h3>
-                <p>父母为成绩，官鬼为名次。父官俱旺，金榜题名。财动克父，要把心思用在学习上，不要贪玩。</p>
+                <p>父母为成绩文凭，官鬼为名次录取。父官俱旺且相互生扶，金榜题名；财动克父母（贪玩分心），成绩下滑。世爻若空，临考容易发挥失常。</p>
+
+                <h3>6. 测失物与寻人</h3>
+                <p>物用妻财（贵重证件用父母），人用六亲对应。用神在内卦、归魂卦或生合世爻，物在家中未丢远可寻回；在外卦、游魂、化绝化空或玄武临鬼动，防被盗或难寻。</p>
+
+                <h3>7. 测出行与合作</h3>
+                <p><strong>出行：</strong> 世爻旺相、子孙持世或遇合，一路平安；世逢月破、白虎官鬼动克世，宜推迟行程。<br>
+                <strong>合作：</strong> 世为我方、应为对方。应生合世且财爻旺，互利共赢；应爻旬空说明对方画大饼不实在，应克世防被坑。</p>
+            </article>
+
+            <article id="yingqi" class="wiki-article">
+                <h2>应期判断总诀</h2>
+                <p>断出吉凶只是第一步，断准<strong>什么时候应验（应期）</strong>才是六爻实战的临门一脚。核心口诀：<strong>“病药原理，缺什么补什么，多什么去什么。”</strong></p>
+
+                <!-- 图解：应期病药触发开关图 -->
+                <div class="diagram-card">
+                    <div class="diagram-title"><i class="ri-timer-flash-line"></i>图解：应期“病药原理”六大触发开关</div>
+                    <div class="matrix-grid">
+                        <div class="matrix-card"><h5>静而不动 <span class="matrix-badge">病</span></h5><p><strong>药：</strong> 逢<strong>冲</strong>之日/月（冲起静爻）</p></div>
+                        <div class="matrix-card"><h5>动而太急 <span class="matrix-badge">病</span></h5><p><strong>药：</strong> 逢<strong>合</strong>或<strong>值临</strong>之日/月（合住应验）</p></div>
+                        <div class="matrix-card"><h5>旬空虚悬 <span class="matrix-badge">病</span></h5><p><strong>药：</strong> <strong>出空填实</strong>或<strong>冲空</strong>之日</p></div>
+                        <div class="matrix-card"><h5>合绊难行 <span class="matrix-badge">病</span></h5><p><strong>药：</strong> 逢<strong>冲开合局</strong>之日/月</p></div>
+                        <div class="matrix-card"><h5>月破受伤 <span class="matrix-badge">病</span></h5><p><strong>药：</strong> <strong>出月填实</strong>或<strong>逢合补破</strong>之日</p></div>
+                        <div class="matrix-card"><h5>入墓被困 <span class="matrix-badge">病</span></h5><p><strong>药：</strong> <strong>冲开墓库</strong>之日/月（如辰墓戌日冲）</p></div>
+                    </div>
+                </div>
+                <div class="highlight-box">
+                    <strong>六大常见应期法则：</strong><br>
+                    1. <strong>静而逢冲：</strong> 用神安静不动，以冲用神之日/月为应期。<br>
+                    2. <strong>动而逢合：</strong> 用神发动，以合住用神或值临用神之日/月为应期。<br>
+                    3. <strong>空而逢冲/出空：</strong> 用神旬空，以冲空之日或出空填实之日为应期。<br>
+                    4. <strong>合而逢冲：</strong> 用神被绊合，以冲开合局之日/月为应期。<br>
+                    5. <strong>破而逢合/填实：</strong> 用神月破，以合破之日或出月填实为应期。<br>
+                    6. <strong>墓而逢冲：</strong> 用神入墓，以冲开墓库之日/月为应期。
+                </div>
+                <p><strong>远断年月、近断日时原则：</strong> 问长期事业、婚姻大运，多应在月、年；问本周面试、失物、短途消息，多应在日、时辰；化进神或阳爻动通常快，化退神或阴爻、勾陈临爻通常慢。</p>
+            </article>
+
+            <article id="jiji" class="wiki-article">
+                <h2>断卦避坑与经典古诀</h2>
+                <p>学完基础与心法后，真正拉开水平差距的是避开初学者最容易踩的“教条陷阱”。</p>
+
+                <!-- 图解：新手避坑红黑对照榜 -->
+                <div class="diagram-card">
+                    <div class="diagram-title"><i class="ri-error-warning-line"></i>图解：六爻新手五大常见误区（红黑对照）</div>
+                    <div class="matrix-grid">
+                        <div class="matrix-card bad-card"><h5>❌ 误区 1：看卦名断吉凶</h5><p>以为《地天泰》必吉、《水山蹇》必凶。<strong>正解：</strong> 吉凶全凭用神与世爻旺衰生克，卦名只作象义参考。</p></div>
+                        <div class="matrix-card bad-card"><h5>❌ 误区 2：见空亡就断失败</h5><p>一见用神空亡就说没戏。<strong>正解：</strong> 须辨真空与假空，旺相动空多是“时间未到”。</p></div>
+                        <div class="matrix-card bad-card"><h5>❌ 误区 3：六神决定成败</h5><p>见青龙必喜、见白虎必死。<strong>正解：</strong> 五行定吉凶，六神定心理与画面细节。</p></div>
+                        <div class="matrix-card bad-card"><h5>❌ 误区 4：忽略生克权限</h5><p>拿静爻去克动爻，或拿变爻去克旁爻。<strong>正解：</strong> 严格遵守“日月→变→动→静”权限。</p></div>
+                        <div class="matrix-card good-card"><h5>✅ 古诀：《黄金策》总纲</h5><p>“动静阴阳，反复迁变。虽万象之纷纭，须一理而融贯。”——抓住用神与主要矛盾，切忌面面俱到反失焦点。</p></div>
+                    </div>
+                </div>
+            </article>
+
+            <article id="liushisi" class="wiki-article">
+                <h2>六十四卦八宫速查全景表</h2>
+                <p>京房八宫按「本宫 → 一世 → 二世 → 三世 → 四世 → 五世 → 游魂 → 归魂」规律统摄全部 64 卦。点击右侧搜索框输入任意卦名（如<code>风地观</code>、<code>水天需</code>、<code>六冲</code>），即可瞬间定位它属于哪一宫及世应位置：</p>
+
+                <div class="diagram-card">
+                    <div class="diagram-title"><i class="ri-grid-line"></i>图解：京房八宫 64 卦全景归属表（含六冲 · 六合 · 游魂 · 归魂标注）</div>
+                    <div class="palace-64-grid">
+                        <div class="palace-64-card">
+                            <h4>☰ 乾宫 <span class="wx-金">属金</span></h4>
+                            <ul class="palace-64-list">
+                                <li><strong>乾为天</strong><span class="p64-tag hl">世6应3 · 六冲</span></li>
+                                <li><strong>天风姤</strong><span class="p64-tag">世1应4</span></li>
+                                <li><strong>天山遁</strong><span class="p64-tag">世2应5</span></li>
+                                <li><strong>天地否</strong><span class="p64-tag hl">世3应6 · 六合</span></li>
+                                <li><strong>风地观</strong><span class="p64-tag">世4应1</span></li>
+                                <li><strong>山地剥</strong><span class="p64-tag">世5应2</span></li>
+                                <li><strong>火地晋</strong><span class="p64-tag hl">世4应1 · 游魂</span></li>
+                                <li><strong>火天大有</strong><span class="p64-tag hl">世3应6 · 归魂</span></li>
+                            </ul>
+                        </div>
+                        <div class="palace-64-card">
+                            <h4>☵ 坎宫 <span class="wx-水">属水</span></h4>
+                            <ul class="palace-64-list">
+                                <li><strong>坎为水</strong><span class="p64-tag hl">世6应3 · 六冲</span></li>
+                                <li><strong>水泽节</strong><span class="p64-tag hl">世1应4 · 六合</span></li>
+                                <li><strong>水雷屯</strong><span class="p64-tag">世2应5</span></li>
+                                <li><strong>水火既济</strong><span class="p64-tag">世3应6</span></li>
+                                <li><strong>泽火革</strong><span class="p64-tag">世4应1</span></li>
+                                <li><strong>雷火丰</strong><span class="p64-tag">世5应2</span></li>
+                                <li><strong>地火明夷</strong><span class="p64-tag hl">世4应1 · 游魂</span></li>
+                                <li><strong>地水师</strong><span class="p64-tag hl">世3应6 · 归魂</span></li>
+                            </ul>
+                        </div>
+                        <div class="palace-64-card">
+                            <h4>☶ 艮宫 <span class="wx-土">属土</span></h4>
+                            <ul class="palace-64-list">
+                                <li><strong>艮为山</strong><span class="p64-tag hl">世6应3 · 六冲</span></li>
+                                <li><strong>山火贲</strong><span class="p64-tag hl">世1应4 · 六合</span></li>
+                                <li><strong>山天大畜</strong><span class="p64-tag">世2应5</span></li>
+                                <li><strong>山泽损</strong><span class="p64-tag">世3应6</span></li>
+                                <li><strong>火泽睽</strong><span class="p64-tag">世4应1</span></li>
+                                <li><strong>天泽履</strong><span class="p64-tag">世5应2</span></li>
+                                <li><strong>风泽中孚</strong><span class="p64-tag hl">世4应1 · 游魂</span></li>
+                                <li><strong>风山渐</strong><span class="p64-tag hl">世3应6 · 归魂</span></li>
+                            </ul>
+                        </div>
+                        <div class="palace-64-card">
+                            <h4>☳ 震宫 <span class="wx-木">属木</span></h4>
+                            <ul class="palace-64-list">
+                                <li><strong>震为雷</strong><span class="p64-tag hl">世6应3 · 六冲</span></li>
+                                <li><strong>雷地豫</strong><span class="p64-tag hl">世1应4 · 六合</span></li>
+                                <li><strong>雷水解</strong><span class="p64-tag">世2应5</span></li>
+                                <li><strong>雷风恒</strong><span class="p64-tag">世3应6</span></li>
+                                <li><strong>地风升</strong><span class="p64-tag">世4应1</span></li>
+                                <li><strong>水风井</strong><span class="p64-tag">世5应2</span></li>
+                                <li><strong>泽风大过</strong><span class="p64-tag hl">世4应1 · 游魂</span></li>
+                                <li><strong>泽雷随</strong><span class="p64-tag hl">世3应6 · 归魂</span></li>
+                            </ul>
+                        </div>
+                        <div class="palace-64-card">
+                            <h4>☴ 巽宫 <span class="wx-木">属木</span></h4>
+                            <ul class="palace-64-list">
+                                <li><strong>巽为风</strong><span class="p64-tag hl">世6应3 · 六冲</span></li>
+                                <li><strong>风天小畜</strong><span class="p64-tag">世1应4</span></li>
+                                <li><strong>风火家人</strong><span class="p64-tag">世2应5</span></li>
+                                <li><strong>风雷益</strong><span class="p64-tag">世3应6</span></li>
+                                <li><strong>天雷无妄</strong><span class="p64-tag hl">世4应1 · 六冲</span></li>
+                                <li><strong>火雷噬嗑</strong><span class="p64-tag">世5应2</span></li>
+                                <li><strong>山雷颐</strong><span class="p64-tag hl">世4应1 · 游魂</span></li>
+                                <li><strong>山风蛊</strong><span class="p64-tag hl">世3应6 · 归魂</span></li>
+                            </ul>
+                        </div>
+                        <div class="palace-64-card">
+                            <h4>☲ 离宫 <span class="wx-火">属火</span></h4>
+                            <ul class="palace-64-list">
+                                <li><strong>离为火</strong><span class="p64-tag hl">世6应3 · 六冲</span></li>
+                                <li><strong>火山旅</strong><span class="p64-tag hl">世1应4 · 六合</span></li>
+                                <li><strong>火风鼎</strong><span class="p64-tag">世2应5</span></li>
+                                <li><strong>火水未济</strong><span class="p64-tag">世3应6</span></li>
+                                <li><strong>山水蒙</strong><span class="p64-tag">世4应1</span></li>
+                                <li><strong>风水涣</strong><span class="p64-tag">世5应2</span></li>
+                                <li><strong>天水讼</strong><span class="p64-tag hl">世4应1 · 游魂</span></li>
+                                <li><strong>天火同人</strong><span class="p64-tag hl">世3应6 · 归魂</span></li>
+                            </ul>
+                        </div>
+                        <div class="palace-64-card">
+                            <h4>☷ 坤宫 <span class="wx-土">属土</span></h4>
+                            <ul class="palace-64-list">
+                                <li><strong>坤为地</strong><span class="p64-tag hl">世6应3 · 六冲</span></li>
+                                <li><strong>地雷复</strong><span class="p64-tag hl">世1应4 · 六合</span></li>
+                                <li><strong>地泽临</strong><span class="p64-tag">世2应5</span></li>
+                                <li><strong>地天泰</strong><span class="p64-tag hl">世3应6 · 六合</span></li>
+                                <li><strong>雷天大壮</strong><span class="p64-tag hl">世4应1 · 六冲</span></li>
+                                <li><strong>泽天夬</strong><span class="p64-tag">世5应2</span></li>
+                                <li><strong>水天需</strong><span class="p64-tag hl">世4应1 · 游魂</span></li>
+                                <li><strong>水地比</strong><span class="p64-tag hl">世3应6 · 归魂</span></li>
+                            </ul>
+                        </div>
+                        <div class="palace-64-card">
+                            <h4>☱ 兑宫 <span class="wx-金">属金</span></h4>
+                            <ul class="palace-64-list">
+                                <li><strong>兑为泽</strong><span class="p64-tag hl">世6应3 · 六冲</span></li>
+                                <li><strong>泽水困</strong><span class="p64-tag hl">世1应4 · 六合</span></li>
+                                <li><strong>泽地萃</strong><span class="p64-tag">世2应5</span></li>
+                                <li><strong>泽山咸</strong><span class="p64-tag">世3应6</span></li>
+                                <li><strong>水山蹇</strong><span class="p64-tag">世4应1</span></li>
+                                <li><strong>地山谦</strong><span class="p64-tag">世5应2</span></li>
+                                <li><strong>雷山小过</strong><span class="p64-tag hl">世4应1 · 游魂</span></li>
+                                <li><strong>雷泽归妹</strong><span class="p64-tag hl">世3应6 · 归魂</span></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
             </article>
 
         </div>
@@ -295,6 +1593,7 @@
     <p>&copy; 2025 景言易学 | 依据《京房纳甲》体系构建</p>
 </footer>
 
-<script src="script.js"></script>
+<script src="script.js?v=20261130f"></script>
+<script src="visual-effects.js?v=20261130f"></script>
 </body>
 </html>
